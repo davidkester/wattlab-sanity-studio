@@ -1,48 +1,37 @@
-import {defineConfig} from 'sanity'
-import {structureTool} from 'sanity/structure'
-import {visionTool} from '@sanity/vision'
-import {schemaTypes} from './schemaTypes'
-import {documentInternationalization} from '@sanity/document-internationalization'
-import {internationalizedArray} from 'sanity-plugin-internationalized-array'
-
-const documentInternationalizationConfig = {
-	supportedLanguages: [
-		{id: 'en', title: 'English', isDefault: true},
-		{id: 'nl', title: 'Dutch'},
-    {id: 'fr', title: 'French'},
-    {id: 'de', title: 'German'}
-	],
-	schemaTypes: ['externalPublication', 'post'],
-  allowCreateMetaDoc: true,
-  weakReferences: true
-}
-
-const internationalizationConfig = {
-    languages: [
-      {id: 'en', title: 'English'},
-      {id: 'nl', title: 'Dutch'},
-      {id: 'fr', title: 'French'},
-      {id: 'de', title: 'German'}
-    ],
-    defaultLanguages: ['en'],
-    fieldTypes: ['captionType'],
-  }
+// sanity/sanity.config.ts
+import { defineConfig } from 'sanity'
+import { structureTool } from 'sanity/structure'
+import { visionTool } from '@sanity/vision'
+import { documentInternationalization } from '@sanity/document-internationalization'
+import { schemaTypes } from './schemaTypes'
+import { structure } from './structure'
 
 export default defineConfig({
-  name: 'default',
-  title: 'Wattlab',
-  projectId: 'fq3bkk1h',
-  dataset: 'production',
+    name: 'default',
+    title: 'Wattlab website',
 
-  plugins: [
-    structureTool(), 
-    visionTool(), 
-    documentInternationalization(documentInternationalizationConfig),
-    internationalizedArray(internationalizationConfig)
-  ],
+    projectId: 'fq3bkk1h',
+    dataset: 'production',
 
-  schema: {
-    types: schemaTypes,
-    templates: (prev) => prev.filter((template) => !['externalPublication', 'post'].includes(template.id)),
-  }, 
+    plugins: [
+        structureTool({ structure }),
+        visionTool(),
+        documentInternationalization({
+            supportedLanguages: [
+                { id: 'nl', title: 'Nederlands' },
+                { id: 'en', title: 'English' },
+                { id: 'de', title: 'Deutsch' },
+            ],
+            schemaTypes: [
+                'post',
+                'press-release',
+                'externalPublication',
+                'page',
+            ],
+        }),
+    ],
+
+    schema: {
+        types: schemaTypes,
+    },
 })

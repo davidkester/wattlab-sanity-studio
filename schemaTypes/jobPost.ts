@@ -2,7 +2,7 @@ import { defineType, defineField } from "sanity";
 
 export default defineType({
     name: "jobPost",          // <-- MUST match the reference name
-    title: "Page",
+    title: "Vacancies",
     type: "document",
     fields: [
         defineField({ name: "title", type: "string", validation: r => r.required() }),

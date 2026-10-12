@@ -1,4 +1,3 @@
-// /sanity/schemas/newsletterSignup.ts
 export default {
     name: "newsletterSignup",
     title: "Newsletter Signup",

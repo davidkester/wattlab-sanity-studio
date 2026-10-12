@@ -1,5 +1,3 @@
-// ./schemas/seoType.ts
-
 import {defineField} from 'sanity'
 
 export const captionType = defineField({

@@ -5,7 +5,7 @@ export default defineType({
     title: "Video Hero",
     type: "object",
     fields: [
-        // ---- Video files you UPLOAD in Studio ----
+
         defineField({
             name: "mp4Src",
             title: "MP4 video",
@@ -21,7 +21,7 @@ export default defineType({
             description: "Smaller file, great in Chrome/Firefox. Not supported by Safari.",
         }),
 
-        // ---- Poster image you UPLOAD in Studio ----
+
         defineField({
             name: "poster",
             title: "Poster image",
@@ -29,7 +29,14 @@ export default defineType({
             options: { hotspot: true },
         }),
 
-        // ---- Overlay content / options ----
+        defineField({
+            name: "heightPx",
+            type: "number",
+            title: "Height (px)",
+            description: "Leave empty for default 700",
+        }),
+
+
         defineField({ name: "showOverlay", type: "boolean", title: "Show overlay?", initialValue: true }),
         defineField({ name: "label", type: "string", title: "Label" }),
         defineField({ name: "heading", type: "string", title: "Heading" }),
@@ -37,13 +44,13 @@ export default defineType({
         defineField({ name: "ctaLabel", type: "string", title: "CTA label" }),
         defineField({ name: "ctaHref", type: "string", title: "CTA href" }),
 
-        // ---- Visual tweaks ----
+
         defineField({ name: "heightClass", type: "string", initialValue: "h-[800px]" }),
         defineField({ name: "roundedClass", type: "string", initialValue: "rounded-3xl" }),
         defineField({ name: "addGradient", type: "boolean", initialValue: true }),
         defineField({ name: "bgColor", type: "string", initialValue: "bg-white" }),
 
-        // Optional anchor id (nice for #links)
+
         defineField({ name: "anchorId", type: "string", title: "Anchor id (optional)" }),
     ],
     preview: {

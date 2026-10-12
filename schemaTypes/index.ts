@@ -1,13 +1,55 @@
-import {postType} from './postType'
-import {externalPublication} from './externalPublication'
-import {sharedImage} from './sharedImage'
-import {tag} from './tag'
-import {captionType} from './captionType'
+import heroSection from "./objects/heroSection";
+import page from "./page";
+import splitHeroSection from "./objects/splitHeroSection";
+import vacancySection from "./objects/vacancySection";
+import jobPost from "./jobPost";
+import vacanciesListSection from "./objects/vacanciesListSection";
+import cardsSection from "./objects/cardsSection";
+import faqSection from "./objects/faqSection";
+import newsSection from "./objects/newsSection";
+import videoHeroSection from "./objects/videoHeroSection";
+import resultsBlockSection from "./objects/resultsBlockSection";
+import statsBlockSection from "./objects/statsBlockSection";
+import regulationImpactBlockSection from "./objects/regulationImpactBlockSection";
+import siteSettings from "./siteSettings";
+import { postType } from "./old-website/postType";
+import { pressReleaseType } from "./old-website/pressReleaseType";
+import { externalPublication } from "./old-website/externalPublication";
+import { sharedImage } from "./old-website/sharedImage";
+import { tag } from "./old-website/tag";
+import { captionType } from "./old-website/captionType";
+import { internationalizedArrayCaptionType } from "./old-website/internationalizedArrayCaptionType"
+import stepsTimelineSection from "./objects/stepsTimelineSection";
+import productsSection from "./objects/productsSection";
+import { navigation } from "./navigation";
 
 export const schemaTypes = [
-	postType, 
+
+	// New website
+	navigation,
+	page,
+	jobPost,
+	heroSection,
+	vacancySection,
+	splitHeroSection,
+	vacanciesListSection,
+	cardsSection,
+	faqSection,
+	newsSection,
+	videoHeroSection,
+	resultsBlockSection,
+	statsBlockSection,
+	regulationImpactBlockSection,
+	stepsTimelineSection,
+	productsSection,
+	siteSettings,
+
+	// Old website
+	postType,
+	pressReleaseType,
 	externalPublication,
 	sharedImage,
 	tag,
-	captionType
-]
+	captionType,
+	internationalizedArrayCaptionType,
+];
