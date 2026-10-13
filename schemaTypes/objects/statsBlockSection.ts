@@ -21,10 +21,25 @@ export default defineType({
             title: "Description",
         }),
         defineField({
+            name: "layout",
+            type: "string",
+            title: "Layout",
+            description: "Grid: titel links, cijfers 2×2 rechts. Rij: cijfers in één rij (3–4 naast elkaar), titel erboven (optioneel).",
+            options: { list: [{ title: "Grid (2×2 naast titel)", value: "grid" }, { title: "Rij (naast elkaar)", value: "row" }], layout: "radio" },
+            initialValue: "grid",
+        }),
+        defineField({
+            name: "countUp",
+            type: "boolean",
+            title: "Cijfers laten optellen?",
+            description: "Zet uit voor certificaten of tekst (bijv. \"IEC 62619\").",
+            initialValue: true,
+        }),
+        defineField({
             name: "stats",
             type: "array",
             title: "Stats",
-            validation: (r) => r.max(4).warning("Alleen de eerste 4 stats worden getoond (grid van 2x2)."),
+            validation: (r) => r.max(4).warning("Maximaal 4 items worden getoond."),
             of: [
                 defineField({
                     name: "stat",

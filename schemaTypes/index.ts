@@ -10,6 +10,9 @@ import newsSection from "./objects/newsSection";
 import videoHeroSection from "./objects/videoHeroSection";
 import resultsBlockSection from "./objects/resultsBlockSection";
 import statsBlockSection from "./objects/statsBlockSection";
+import videoSection from "./objects/videoSection";
+import appShowcaseSection from "./objects/appShowcaseSection";
+import specsTableSection from "./objects/specsTableSection";
 import regulationImpactBlockSection from "./objects/regulationImpactBlockSection";
 import siteSettings from "./siteSettings";
 import { postType } from "./old-website/postType";
@@ -39,6 +42,9 @@ export const schemaTypes = [
 	videoHeroSection,
 	resultsBlockSection,
 	statsBlockSection,
+	videoSection,
+	appShowcaseSection,
+	specsTableSection,
 	regulationImpactBlockSection,
 	stepsTimelineSection,
 	productsSection,

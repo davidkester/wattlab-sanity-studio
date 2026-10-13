@@ -20,5 +20,46 @@ export default defineType({
                 }),
             ],
         }),
+        defineField({
+            name: "contactTexts",
+            title: "Contactformulier (onderaan elke pagina)",
+            type: "object",
+            description: "Titel, beschrijving en knoptekst per taal. Laat een veld leeg om de standaardtekst van de website te gebruiken. Labels en foutmeldingen staan al in alle drie de talen in de website zelf.",
+            fields: [
+        defineField({
+            name: "nl",
+            type: "object",
+            title: "Nederlands",
+            options: { collapsible: true, collapsed: false },
+            fields: [
+                defineField({ name: "heading", type: "string", title: "Heading" }),
+                defineField({ name: "description", type: "text", rows: 3, title: "Description" },),
+                defineField({ name: "submitLabel", type: "string", title: "Button text (call to action)" }),
+            ],
+        }),
+        defineField({
+            name: "en",
+            type: "object",
+            title: "English",
+            options: { collapsible: true, collapsed: true },
+            fields: [
+                defineField({ name: "heading", type: "string", title: "Heading" }),
+                defineField({ name: "description", type: "text", rows: 3, title: "Description" },),
+                defineField({ name: "submitLabel", type: "string", title: "Button text (call to action)" }),
+            ],
+        }),
+        defineField({
+            name: "de",
+            type: "object",
+            title: "Deutsch",
+            options: { collapsible: true, collapsed: true },
+            fields: [
+                defineField({ name: "heading", type: "string", title: "Heading" }),
+                defineField({ name: "description", type: "text", rows: 3, title: "Description" },),
+                defineField({ name: "submitLabel", type: "string", title: "Button text (call to action)" }),
+            ],
+        }),
+            ],
+        }),
     ],
 });
