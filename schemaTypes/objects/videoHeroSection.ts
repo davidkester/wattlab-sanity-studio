@@ -46,7 +46,7 @@ export default defineType({
 
 
         defineField({ name: "heightClass", type: "string", initialValue: "h-[800px]" }),
-        defineField({ name: "roundedClass", type: "string", initialValue: "rounded-3xl" }),
+        defineField({ name: "roundedClass", type: "string", initialValue: "rounded-2xl" }),
         defineField({ name: "addGradient", type: "boolean", initialValue: true }),
         defineField({ name: "bgColor", type: "string", initialValue: "bg-white" }),
 
