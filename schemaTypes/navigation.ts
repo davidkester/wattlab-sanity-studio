@@ -33,6 +33,7 @@ export const navigation = defineType({
     title: 'Navigatie',
     type: 'document',
     // Prevent creating more than one navigation document via the Studio UI
+    // @ts-expect-error -- de Sanity-typen kennen deze (werkende) optie niet meer
     __experimental_actions: ['update', 'publish'],
     fields: [
         defineField({

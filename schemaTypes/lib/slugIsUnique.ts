@@ -1,22 +1,17 @@
+import type { SlugIsUniqueValidator } from "sanity"
+
 /**
  * Slug uniqueness scoped to the same language.
  * This allows NL "home", EN "home", and DE "home" to coexist.
  */
-export const slugIsUnique = async (
-    slug: string,
-    context: {
-        document: { _id: string; _type: string; language?: string | null };
-        getClient: (opts: { apiVersion: string }) => {
-            fetch: <T>(query: string, params: Record<string, unknown>) => Promise<T>;
-        };
-    }
-) => {
+export const slugIsUnique: SlugIsUniqueValidator = async (slug, context) => {
     const { document, getClient } = context;
+    if (!document) return true;
     const client = getClient({ apiVersion: '2024-01-01' });
 
     // Normalise the document ID so we exclude both the draft and published versions
     const id = document._id.replace(/^drafts\./, '');
-    const language = document.language ?? null;
+    const language = (document.language as string | undefined) ?? null;
 
     // Count documents of the same type, same slug, same language, excluding self
     const count = await client.fetch<number>(
