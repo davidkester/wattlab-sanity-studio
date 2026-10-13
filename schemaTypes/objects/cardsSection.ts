@@ -1,3 +1,4 @@
+import { iconOptions } from "../lib/iconOptions";
 import { defineType, defineField } from "sanity";
 
 export default defineType({
@@ -19,8 +20,8 @@ export default defineType({
                         defineField({
                             name: "iconName",
                             type: "string",
-                            title: "Icon name",
-                            description: "Must match an icon name in your frontend (e.g., 'wrench', 'circuit-board')."
+                            title: "Icon",
+                            options: { list: iconOptions }
                         }),
                         defineField({ name: "title", type: "string", title: "Card title" }),
                         defineField({ name: "description", type: "text", title: "Card description" }),

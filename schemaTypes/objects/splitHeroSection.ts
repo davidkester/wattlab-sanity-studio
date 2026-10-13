@@ -6,12 +6,6 @@ export default defineType({
     type: "object",
     fields: [
         defineField({
-            name: "label",
-            type: "string",
-            title: "Label",
-            description: "Small label above the heading (e.g., 'Solar Energy')",
-        }),
-        defineField({
             name: "heading",
             type: "string",
             title: "Heading",

@@ -1,3 +1,4 @@
+import { iconOptions } from "../lib/iconOptions";
 import { defineType, defineField } from "sanity";
 
 export default defineType({
@@ -24,9 +25,8 @@ export default defineType({
                         defineField({
                             name: "iconName",
                             type: "string",
-                            title: "Icon name (Lucide)",
-                            description:
-                                "E.g. 'Ship', 'BarChart3', 'PlugZap', or aliases like 'bar-chart', 'analytics'.",
+                            title: "Icon",
+                            options: { list: iconOptions },
                         }),
                         defineField({
                             name: "title",
