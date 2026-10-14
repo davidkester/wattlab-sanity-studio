@@ -10,8 +10,8 @@ export default defineType({
             type: "string",
             title: "Variant",
             description:
-                "Donker: marineblauwe band met alleen tekst. Beeld: afgeronde fotokaart in de pagina met de tekst linksonder. " +
-                "Wit: stelling links, uitleg rechts, geen achtergrond. Pauze: korte grijze band met één kleinere zin. " +
+                "Donker: marineblauwe band, met of zonder afbeelding naast de tekst. Beeld: afgeronde fotokaart in de pagina met de tekst linksonder. " +
+                "Wit: stelling met uitleg, met of zonder afbeelding naast de tekst. Pauze: korte grijze band met één kleinere zin. " +
                 "Wissel de varianten af: nooit twee keer dezelfde achter elkaar.",
             options: {
                 list: [
@@ -39,16 +39,18 @@ export default defineType({
             name: "image",
             type: "image",
             title: "Afbeelding",
-            description: "Wordt als afgeronde kaart getoond met een donker verloop. Kies een foto waarvan de onderkant niet te licht is.",
+            description:
+                "Beeld: verplicht, wordt een afgeronde kaart met een donker verloop (kies een foto waarvan de onderkant niet te licht is). " +
+                "Donker en Wit: optioneel, de foto komt dan rechts naast de tekst (staand of liggend 4:3 werkt het best). Zonder afbeelding is het een tekstband.",
             options: { hotspot: true },
-            hidden: ({ parent }) => parent?.variant !== "image",
+            hidden: ({ parent }) => parent?.variant === "pause",
             validation: (r) =>
                 r.custom((value, context) => {
                     const variant = (context.parent as { variant?: string } | undefined)?.variant
                     return variant === "image" && !value ? "Kies een afbeelding voor de variant Beeld." : true
                 }),
         }),
-        defineField({ name: "imageAlt", type: "string", title: "Alt text afbeelding", hidden: ({ parent }) => parent?.variant !== "image" }),
+        defineField({ name: "imageAlt", type: "string", title: "Alt text afbeelding", hidden: ({ parent }) => parent?.variant === "pause" }),
         defineField({ name: "ctaLabel", type: "string", title: "Knoptekst (optioneel)" }),
         defineField({ name: "ctaHref", type: "string", title: "Knoplink", hidden: ({ parent }) => !parent?.ctaLabel }),
     ],
