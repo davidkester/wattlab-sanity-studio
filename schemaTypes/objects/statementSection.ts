@@ -10,7 +10,7 @@ export default defineType({
             type: "string",
             title: "Variant",
             description:
-                "Donker: marineblauwe band met alleen tekst. Beeld: foto over de volle breedte met de tekst linksonder. " +
+                "Donker: marineblauwe band met alleen tekst. Beeld: afgeronde fotokaart in de pagina met de tekst linksonder. " +
                 "Wit: stelling links, uitleg rechts, geen achtergrond. Pauze: korte grijze band met één kleinere zin. " +
                 "Wissel de varianten af: nooit twee keer dezelfde achter elkaar.",
             options: {
@@ -39,7 +39,7 @@ export default defineType({
             name: "image",
             type: "image",
             title: "Afbeelding",
-            description: "Wordt over de volle breedte getoond met een donker verloop. Kies een foto waarvan de onderkant niet te licht is.",
+            description: "Wordt als afgeronde kaart getoond met een donker verloop. Kies een foto waarvan de onderkant niet te licht is.",
             options: { hotspot: true },
             hidden: ({ parent }) => parent?.variant !== "image",
             validation: (r) =>
