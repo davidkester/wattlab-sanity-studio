@@ -1,0 +1,59 @@
+import { defineType, defineField } from "sanity";
+
+export default defineType({
+    name: "statementSection",
+    title: "Statement (groot voordeel)",
+    type: "object",
+    fields: [
+        defineField({
+            name: "variant",
+            type: "string",
+            title: "Variant",
+            description:
+                "Donker: marineblauwe band met alleen tekst. Beeld: foto over de volle breedte met de tekst linksonder. " +
+                "Wit: stelling links, uitleg rechts, geen achtergrond. Pauze: korte grijze band met één kleinere zin. " +
+                "Wissel de varianten af: nooit twee keer dezelfde achter elkaar.",
+            options: {
+                list: [
+                    { title: "Donker (alleen tekst)", value: "dark" },
+                    { title: "Beeld (foto met tekst)", value: "image" },
+                    { title: "Wit (twee kolommen)", value: "white" },
+                    { title: "Pauze (grijs, korte zin)", value: "pause" },
+                ],
+                layout: "radio",
+            },
+            initialValue: "dark",
+        }),
+        defineField({ name: "lineOne", type: "string", title: "Regel 1", description: "Bijv. 'Generator uit.' Kort, met een punt." }),
+        defineField({ name: "lineTwo", type: "string", title: "Regel 2", description: "Bijv. 'WEstack aan.' Bij de variant Pauze worden beide regels één zin." }),
+        defineField({
+            name: "twoTone",
+            type: "boolean",
+            title: "Regel 1 in een lichtere kleur",
+            description: "Aan: regel 1 is grijs en regel 2 donker (of wit). Mooi voor een uit/aan-contrast. Uit: beide regels in dezelfde kleur.",
+            initialValue: true,
+            hidden: ({ parent }) => parent?.variant === "pause",
+        }),
+        defineField({ name: "description", type: "text", rows: 3, title: "Beschrijving", description: "Maximaal drie korte regels." }),
+        defineField({
+            name: "image",
+            type: "image",
+            title: "Afbeelding",
+            description: "Wordt over de volle breedte getoond met een donker verloop. Kies een foto waarvan de onderkant niet te licht is.",
+            options: { hotspot: true },
+            hidden: ({ parent }) => parent?.variant !== "image",
+            validation: (r) =>
+                r.custom((value, context) => {
+                    const variant = (context.parent as { variant?: string } | undefined)?.variant
+                    return variant === "image" && !value ? "Kies een afbeelding voor de variant Beeld." : true
+                }),
+        }),
+        defineField({ name: "imageAlt", type: "string", title: "Alt text afbeelding", hidden: ({ parent }) => parent?.variant !== "image" }),
+        defineField({ name: "ctaLabel", type: "string", title: "Knoptekst (optioneel)" }),
+        defineField({ name: "ctaHref", type: "string", title: "Knoplink", hidden: ({ parent }) => !parent?.ctaLabel }),
+    ],
+    preview: {
+        select: { a: "lineOne", b: "lineTwo", variant: "variant", media: "image" },
+        prepare: ({ a, b, variant, media }) => ({ title: [a, b].filter(Boolean).join(" ") || "Statement", subtitle: variant, media }),
+    },
+});

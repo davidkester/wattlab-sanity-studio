@@ -12,6 +12,7 @@ import resultsBlockSection from "./objects/resultsBlockSection";
 import statsBlockSection from "./objects/statsBlockSection";
 import videoSection from "./objects/videoSection";
 import appShowcaseSection from "./objects/appShowcaseSection";
+import statementSection from "./objects/statementSection";
 import featureCardsSection from "./objects/featureCardsSection";
 import specsTableSection from "./objects/specsTableSection";
 import regulationImpactBlockSection from "./objects/regulationImpactBlockSection";
@@ -45,6 +46,7 @@ export const schemaTypes = [
 	statsBlockSection,
 	videoSection,
 	appShowcaseSection,
+	statementSection,
 	featureCardsSection,
 	specsTableSection,
 	regulationImpactBlockSection,

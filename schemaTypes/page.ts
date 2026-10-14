@@ -30,6 +30,7 @@ export default defineType({
                 { type: "statsBlockSection"},
                 { type: "videoSection" },
                 { type: "appShowcaseSection" },
+                { type: "statementSection" },
                 { type: "featureCardsSection" },
                 { type: "specsTableSection" },
                 { type: "regulationImpactBlockSection" },
