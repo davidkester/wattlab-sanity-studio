@@ -58,6 +58,14 @@ export default defineType({
             hidden: ({ parent }) => parent?.source !== "file",
         }),
         defineField({ name: "posterAlt", type: "string", title: "Poster alt text" }),
+        defineField({
+            name: "bgColor",
+            type: "string",
+            title: "Achtergrond",
+            description: "Wit, of een grijze band over de volle breedte. Wissel af met de secties erboven en eronder zodat er niet te veel grijs of wit achter elkaar staat.",
+            options: { list: [{ title: "Wit", value: "bg-white" }, { title: "Grijs (schermbrede band)", value: "bg-panel" }], layout: "radio" },
+            initialValue: "bg-white",
+        }),
         defineField({ name: "caption", type: "string", title: "Caption (optional)", description: "Bijschrift onder de video." }),
     ],
     preview: {
