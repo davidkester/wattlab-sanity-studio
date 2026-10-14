@@ -63,6 +63,20 @@ export default defineType({
             hidden: ({ parent }) => !!parent?.inFirstScreen,
         }),
         defineField({
+            name: "ctaLabel",
+            type: "string",
+            title: "Knoptekst onder de cijfers (optioneel)",
+            description: "Laat leeg voor geen knop. Bijv. 'Vraag een berekening aan'.",
+            hidden: ({ parent }) => !!parent?.inFirstScreen,
+        }),
+        defineField({
+            name: "ctaHref",
+            type: "string",
+            title: "Knoplink",
+            description: "Bijv. #ContactForm (scrollt naar het formulier) of /quote.",
+            hidden: ({ parent }) => !!parent?.inFirstScreen || !parent?.ctaLabel,
+        }),
+        defineField({
             name: "countUp",
             type: "boolean",
             title: "Cijfers laten optellen?",
