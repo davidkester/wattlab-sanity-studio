@@ -71,8 +71,9 @@ export default defineType({
         defineField({
             name: "bgColor",
             type: "string",
-            title: "Background Color Class",
-            description: "Tailwind class like 'bg-white' or 'bg-gray-50'",
+            title: "Achtergrond",
+            description: "Wit, of een grijze band over de volle breedte. Wissel af zodat er niet te veel grijze banden achter elkaar staan.",
+            options: { list: [{ title: "Wit", value: "bg-white" }, { title: "Grijs (schermbrede band)", value: "bg-panel" }], layout: "radio" },
             initialValue: "bg-white",
         }),
     ],

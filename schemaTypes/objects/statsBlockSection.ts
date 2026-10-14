@@ -29,6 +29,14 @@ export default defineType({
             initialValue: "grid",
         }),
         defineField({
+            name: "bgColor",
+            type: "string",
+            title: "Achtergrond",
+            description: "Wit, of een grijze band over de volle breedte.",
+            options: { list: [{ title: "Grijs (schermbrede band)", value: "bg-panel" }, { title: "Wit", value: "bg-white" }], layout: "radio" },
+            initialValue: "bg-panel",
+        }),
+        defineField({
             name: "countUp",
             type: "boolean",
             title: "Cijfers laten optellen?",
