@@ -6,13 +6,12 @@ export default defineType({
     type: "object",
     fields: [
         defineField({ name: "heading", type: "string", title: "Heading", description: "Use ~word~ to highlight; \\n for line break." }),
-        defineField({ name: "description", type: "text", rows: 3, title: "Description", description: "Korte tekst onder de titel (optioneel)." }),
         defineField({
             name: "cards",
             type: "array",
             title: "Kaarten",
-            description: "Elke kaart is een afbeelding met een titel en korte tekst in wit eronder. Met 3 of minder staan ze naast elkaar; met meer dan 3 kun je opzij scrollen.",
-            validation: (r) => r.min(2).max(8),
+            description: "Elke kaart is een grote afbeelding met een titel en korte tekst eronder. Met 1 of 2 kaarten staan ze naast elkaar; bij 3 of meer kun je opzij scrollen (een stuk van de volgende kaart blijft zichtbaar).",
+            validation: (r) => r.min(1).max(8),
             of: [
                 defineField({
                     name: "card",
