@@ -15,7 +15,7 @@ export default defineType({
             title: "Toon in het eerste scherm (onder de hero)",
             description:
                 "AAN: dit blok wordt een smalle grijze strook direct onder het beeld van de Hero erboven. " +
-                "De Hero wordt dan zo hoog dat Hero + cijfers samen precies één scherm vullen: je ziet de cijfers meteen bij het openen van de pagina, volledig in beeld. " +
+                "Hero + cijfers vullen samen het eerste scherm: je ziet de cijfers meteen bij het openen van de pagina, volledig in beeld, met daaronder nog een stukje wit zodat duidelijk is dat de pagina doorgaat. " +
                 "Voorwaarde: dit blok moet DIRECT ONDER een Hero staan, anders staat hij gewoon als normaal blok op de pagina. " +
                 "Gebruik 3 of 4 cijfers met korte teksten (de beschrijving onder een cijfer verschijnt alleen op een groot scherm). " +
                 "Heading, Description, Layout en Achtergrond doen dan niets en zijn verborgen. " +
