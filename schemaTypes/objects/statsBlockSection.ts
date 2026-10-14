@@ -10,22 +10,23 @@ export default defineType({
     type: "object",
     fields: [
         defineField({
-            name: "inHero",
+            name: "inFirstScreen",
             type: "boolean",
-            title: "Toon in de hero (cijfers over het beeld)",
+            title: "Toon in het eerste scherm (onder de hero)",
             description:
-                "AAN: de cijfers staan als één rij onderaan het beeld van de Hero erboven, in witte tekst, zonder eigen blok of grijze achtergrond. " +
-                "Zo zie je ze direct bij het openen van de pagina. " +
+                "AAN: dit blok wordt een smalle grijze strook direct onder het beeld van de Hero erboven. " +
+                "De Hero wordt dan zo hoog dat Hero + cijfers samen precies één scherm vullen: je ziet de cijfers meteen bij het openen van de pagina, volledig in beeld. " +
                 "Voorwaarde: dit blok moet DIRECT ONDER een Hero staan, anders staat hij gewoon als normaal blok op de pagina. " +
-                "Gebruik 3 of 4 cijfers met korte teksten. Heading, Description, Layout en Achtergrond doen dan niets en zijn verborgen. " +
-                "UIT: het blok staat als gewone sectie op de pagina (wit of grijs).",
+                "Gebruik 3 of 4 cijfers met korte teksten (de beschrijving onder een cijfer verschijnt alleen op een groot scherm). " +
+                "Heading, Description, Layout en Achtergrond doen dan niets en zijn verborgen. " +
+                "UIT: het blok staat als gewone sectie ergens op de pagina (wit of grijs), buiten het eerste scherm.",
             initialValue: false,
             validation: (Rule) =>
                 Rule.custom((value, context) => {
                     if (!value) return true
                     const key = (context.path?.[1] as { _key?: string } | undefined)?._key
                     const sections = ((context.document as { sections?: { _key: string; _type: string }[] } | undefined)?.sections) ?? []
-                    const idx = sections.findIndex((s) => s._key === key)
+                    const idx = sections.findIndex((x) => x._key === key)
                     if (idx > 0 && sections[idx - 1]?._type === "heroSection") return true
                     return "Dit blok staat niet direct onder een Hero. Verplaats het, of zet deze optie uit: anders wordt het een gewoon blok."
                 }).warning(),
@@ -34,14 +35,14 @@ export default defineType({
             name: "heading",
             type: "string",
             title: "Heading",
-            hidden: ({ parent }) => !!parent?.inHero,
+            hidden: ({ parent }) => !!parent?.inFirstScreen,
         }),
         defineField({
             name: "description",
             type: "text",
             rows: 3,
             title: "Description",
-            hidden: ({ parent }) => !!parent?.inHero,
+            hidden: ({ parent }) => !!parent?.inFirstScreen,
         }),
         defineField({
             name: "layout",
@@ -50,7 +51,7 @@ export default defineType({
             description: "Grid: titel links, cijfers 2×2 rechts. Rij: cijfers in één rij (3–4 naast elkaar), titel erboven (optioneel).",
             options: { list: [{ title: "Grid (2×2 naast titel)", value: "grid" }, { title: "Rij (naast elkaar)", value: "row" }], layout: "radio" },
             initialValue: "grid",
-            hidden: ({ parent }) => !!parent?.inHero,
+            hidden: ({ parent }) => !!parent?.inFirstScreen,
         }),
         defineField({
             name: "bgColor",
@@ -59,7 +60,7 @@ export default defineType({
             description: "Wit, of een grijze band over de volle breedte.",
             options: { list: [{ title: "Grijs (schermbrede band)", value: "bg-panel" }, { title: "Wit", value: "bg-white" }], layout: "radio" },
             initialValue: "bg-panel",
-            hidden: ({ parent }) => !!parent?.inHero,
+            hidden: ({ parent }) => !!parent?.inFirstScreen,
         }),
         defineField({
             name: "countUp",
