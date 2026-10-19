@@ -27,6 +27,7 @@ import { captionType } from "./old-website/captionType";
 import { internationalizedArrayCaptionType } from "./old-website/internationalizedArrayCaptionType"
 import stepsTimelineSection from "./objects/stepsTimelineSection";
 import productsSection from "./objects/productsSection";
+import projectCasesSection from "./objects/projectCasesSection";
 import { navigation } from "./navigation";
 
 export const schemaTypes = [
@@ -58,6 +59,7 @@ export const schemaTypes = [
 	regulationImpactBlockSection,
 	stepsTimelineSection,
 	productsSection,
+	projectCasesSection,
 	siteSettings,
 
 	// Old website

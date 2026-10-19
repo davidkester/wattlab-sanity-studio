@@ -29,6 +29,7 @@ const SECTION_NAMES: Record<string, string> = {
   regulationImpactBlockSection: 'Regulation Impact',
   stepsTimelineSection: 'Steps Timeline',
   productsSection: 'Products',
+  projectCasesSection: 'Projecten',
 }
 
 const isLocalized = (v: unknown): v is Record<string, unknown> =>

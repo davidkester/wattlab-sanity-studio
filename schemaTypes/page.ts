@@ -42,6 +42,7 @@ export default defineType({
                 { type: "regulationImpactBlockSection" },
                 { type: "stepsTimelineSection" },
                 { type: "productsSection" },
+                { type: "projectCasesSection" },
             ],
         }),
 
