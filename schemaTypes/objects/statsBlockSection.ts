@@ -106,6 +106,41 @@ export default defineType({
                 }),
             ],
         }),
+        defineField({
+            name: "regulation",
+            type: "object",
+            title: "Regelgeving (optioneel strook onder de cijfers)",
+            description: "Vier korte punten over het effect op regelgeving (EEXI, CII, FuelEU, EU ETS). Verschijnt onder de cijfers, met de knop eronder.",
+            options: { collapsible: true, collapsed: true },
+            fields: [
+                defineField({ name: "label", type: "localizedString", title: "Label", description: "Bijv. \"Impact op regelgeving\"." }),
+                defineField({
+                    name: "items",
+                    type: "array",
+                    title: "Punten",
+                    validation: (r) => r.max(4).warning("Maximaal 4 punten passen netjes naast elkaar."),
+                    of: [
+                        defineField({
+                            name: "item",
+                            type: "object",
+                            title: "Punt",
+                            fields: [
+                                defineField({
+                                    name: "trend",
+                                    type: "string",
+                                    title: "Richting",
+                                    options: { list: [{ title: "Omhoog (verbetert)", value: "up" }, { title: "Omlaag (daalt)", value: "down" }], layout: "radio", direction: "horizontal" },
+                                    initialValue: "up",
+                                }),
+                                defineField({ name: "title", type: "localizedString", title: "Titel", validation: (r) => r.required() }),
+                                defineField({ name: "blurb", type: "localizedText", title: "Tekst", description: "Hou het kort: maximaal ongeveer vier regels." }),
+                            ],
+                            preview: { select: { title: "title.nl", subtitle: "trend" } },
+                        }),
+                    ],
+                }),
+            ],
+        }),
     ],
     preview: {
         select: { title: "heading.nl" },
