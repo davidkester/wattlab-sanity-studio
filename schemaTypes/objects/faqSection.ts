@@ -63,6 +63,19 @@ export default defineType({
             ],
         }),
         defineField({
+            name: "secondaryCtaLabel",
+            type: "localizedString",
+            title: "Tweede knop (optioneel)",
+            description: "Bijv. \"Meer veelgestelde vragen\". Verschijnt naast de knop \"Stel je vraag\".",
+        }),
+        defineField({
+            name: "secondaryCtaHref",
+            type: "string",
+            title: "Link van de tweede knop",
+            description: "Bijv. /about#faq voor de volledige lijst op de About-pagina.",
+            hidden: ({ parent }) => !parent?.secondaryCtaLabel,
+        }),
+        defineField({
             name: "bgColor",
             type: "string",
             title: "Background color class",
