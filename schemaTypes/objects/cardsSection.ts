@@ -6,7 +6,6 @@ export default defineType({
     title: "Cards Section",
     type: "object",
     fields: [
-        defineField({ name: "label", type: "localizedString", title: "Label" }),
         defineField({ name: "heading", type: "localizedString", title: "Heading" }),
         defineField({
             name: "cards",

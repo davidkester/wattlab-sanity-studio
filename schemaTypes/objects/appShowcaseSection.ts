@@ -5,7 +5,6 @@ export default defineType({
     title: "App Showcase",
     type: "object",
     fields: [
-        defineField({ name: "label", type: "localizedString", title: "Label", description: "Klein label boven de titel (optioneel)." }),
         defineField({ name: "heading", type: "localizedString", title: "Heading", description: "Use ~word~ to highlight; \\n for line break." }),
         defineField({ name: "description", type: "localizedText", title: "Description" }),
         defineField({

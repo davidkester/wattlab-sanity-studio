@@ -38,7 +38,6 @@ export default defineType({
 
 
         defineField({ name: "showOverlay", type: "boolean", title: "Show overlay?", initialValue: true }),
-        defineField({ name: "label", type: "localizedString", title: "Label" }),
         defineField({ name: "heading", type: "localizedString", title: "Heading" }),
         defineField({ name: "description", type: "localizedText", }),
         defineField({ name: "ctaLabel", type: "localizedString", title: "CTA label" }),
