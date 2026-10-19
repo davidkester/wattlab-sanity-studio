@@ -9,6 +9,7 @@ import { TranslationOverview } from "./components/TranslationOverview";
 const TRANSLATED_TYPES: { type: string; title: string }[] = [
     { type: "post", title: "Blog Posts" },
     { type: "press-release", title: "Press Releases" },
+    { type: "jobPost", title: "Vacatures" },
 ];
 
 const LANGUAGE_LABEL: Record<string, string> = {

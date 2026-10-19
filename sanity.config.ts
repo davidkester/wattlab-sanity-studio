@@ -27,6 +27,7 @@ export default defineConfig({
                 'post',
                 'press-release',
                 'externalPublication',
+                'jobPost',
             ],
         }),
     ],

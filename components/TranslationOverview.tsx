@@ -36,7 +36,7 @@ export function TranslationOverview() {
 
       const posts = await client.fetch<
         {_id: string; _type: string; title?: string; language?: string; langs?: (string | null)[]}[]
-      >(`*[_type in ["post","press-release"] && !(_id in path("drafts.**")) && coalesce(visible, true) == true]{
+      >(`*[_type in ["post","press-release","jobPost"] && !(_id in path("drafts.**")) && coalesce(visible, true) == true]{
           _id, _type, title, language,
           "langs": *[_type == "translation.metadata" && references(^._id)][0].translations[].value->language
         }`)
