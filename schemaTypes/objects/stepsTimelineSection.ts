@@ -16,8 +16,8 @@ export default defineType({
             name: "bgColor",
             type: "string",
             title: "Achtergrond",
-            description: "Wit, grijze band of donkere (marineblauwe) band. Wissel af met de secties erboven en eronder.",
-            options: { list: [{ title: "Wit", value: "bg-white" }, { title: "Grijs (band)", value: "bg-panel" }, { title: "Donker (marineblauw)", value: "bg-dark" }], layout: "radio" },
+            description: "Wit of een grijze schermbrede band. Wissel af met de secties erboven en eronder.",
+            options: { list: [{ title: "Wit", value: "bg-white" }, { title: "Grijs (band)", value: "bg-panel" }], layout: "radio" },
             initialValue: "bg-white",
         }),
         defineField({
