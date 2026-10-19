@@ -45,8 +45,24 @@ export default defineType({
                                     fields: [
                                         defineField({ name: "label", type: "localizedString", title: "Label", validation: (r) => r.required() }),
                                         defineField({ name: "value", type: "localizedString", title: "Waarde", validation: (r) => r.required() }),
+                                        defineField({
+                                            name: "scope",
+                                            type: "string",
+                                            title: "Wie heeft dit geleverd?",
+                                            description: "Maak duidelijk wat Wattlab heeft geleverd en wat al aan boord was (bijv. accu's en generatoren).",
+                                            options: {
+                                                list: [
+                                                    { title: "Geleverd door Wattlab (bijv. zonnecapaciteit)", value: "wattlab" },
+                                                    { title: "Project (bijv. levering, systeemintegrator)", value: "project" },
+                                                    { title: "Aan boord, niet door Wattlab geleverd (bijv. accu, generatoren)", value: "onboard" },
+                                                ],
+                                                layout: "radio",
+                                            },
+                                            initialValue: "wattlab",
+                                            validation: (r) => r.required(),
+                                        }),
                                     ],
-                                    preview: { select: { title: "label.nl", subtitle: "value.nl" } },
+                                    preview: { select: { title: "label.nl", subtitle: "value.nl", scope: "scope" }, prepare: ({ title, subtitle, scope }) => ({ title, subtitle: [subtitle, scope === "onboard" ? "(aan boord)" : scope === "project" ? "(project)" : ""].filter(Boolean).join(" ") }) },
                                 }),
                             ],
                         }),
