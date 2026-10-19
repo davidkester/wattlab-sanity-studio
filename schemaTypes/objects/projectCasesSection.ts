@@ -49,12 +49,11 @@ export default defineType({
                                             name: "scope",
                                             type: "string",
                                             title: "Wie heeft dit geleverd?",
-                                            description: "Maak duidelijk wat Wattlab heeft geleverd en wat al aan boord was (bijv. accu's en generatoren).",
+                                            description: "Alleen wat Wattlab zelf heeft geleverd komt onder \"Geleverd door Wattlab\"; al het andere onder \"Overige specificaties\".",
                                             options: {
                                                 list: [
                                                     { title: "Geleverd door Wattlab (bijv. zonnecapaciteit)", value: "wattlab" },
-                                                    { title: "Project (bijv. levering, systeemintegrator)", value: "project" },
-                                                    { title: "Aan boord, niet door Wattlab geleverd (bijv. accu, generatoren)", value: "onboard" },
+                                                    { title: "Overige specificatie (aan boord, levering, integrator)", value: "other" },
                                                 ],
                                                 layout: "radio",
                                             },
@@ -62,7 +61,7 @@ export default defineType({
                                             validation: (r) => r.required(),
                                         }),
                                     ],
-                                    preview: { select: { title: "label.nl", subtitle: "value.nl", scope: "scope" }, prepare: ({ title, subtitle, scope }) => ({ title, subtitle: [subtitle, scope === "onboard" ? "(aan boord)" : scope === "project" ? "(project)" : ""].filter(Boolean).join(" ") }) },
+                                    preview: { select: { title: "label.nl", subtitle: "value.nl", scope: "scope" }, prepare: ({ title, subtitle, scope }) => ({ title, subtitle: [subtitle, scope === "other" ? "(overig)" : ""].filter(Boolean).join(" ") }) },
                                 }),
                             ],
                         }),
