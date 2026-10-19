@@ -17,6 +17,14 @@ export default defineType({
             description: "Use \\n for a new line and ~word~ to highlight (primary color).",
         }),
         defineField({
+            name: "bgColor",
+            type: "string",
+            title: "Achtergrond",
+            description: "Wit, of een grijze schermbrede band. Wissel af met de secties erboven en eronder.",
+            options: { list: [{ title: "Wit", value: "bg-white" }, { title: "Grijs (band)", value: "bg-panel" }], layout: "radio" },
+            initialValue: "bg-white",
+        }),
+        defineField({
             name: "items",
             type: "array",
             title: "Items",
