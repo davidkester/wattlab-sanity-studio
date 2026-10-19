@@ -13,6 +13,14 @@ export default defineType({
             description: "Use \\n for a new line and ~word~ to highlight.",
         }),
         defineField({
+            name: "bgColor",
+            type: "string",
+            title: "Achtergrond",
+            description: "Wit, grijze band of donkere (marineblauwe) band. Wissel af met de secties erboven en eronder.",
+            options: { list: [{ title: "Wit", value: "bg-white" }, { title: "Grijs (band)", value: "bg-panel" }, { title: "Donker (marineblauw)", value: "bg-dark" }], layout: "radio" },
+            initialValue: "bg-white",
+        }),
+        defineField({
             name: "steps",
             type: "array",
             title: "Steps (left to right)",
