@@ -6,6 +6,12 @@ export default defineType({
     type: "object",
     fields: [
         defineField({
+            name: "heading",
+            type: "localizedString",
+            title: "Kop boven het overzicht",
+            description: "Bijv. \"Cases\". Laat leeg voor de standaardtekst (Cases / Case studies / Referenzen).",
+        }),
+        defineField({
             name: "projects",
             title: "Projecten",
             type: "array",
