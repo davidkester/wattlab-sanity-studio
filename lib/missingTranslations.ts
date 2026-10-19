@@ -30,6 +30,7 @@ const SECTION_NAMES: Record<string, string> = {
   stepsTimelineSection: 'Steps Timeline',
   productsSection: 'Products',
   projectCasesSection: 'Projecten',
+  serviceListSection: 'Diensten',
 }
 
 const isLocalized = (v: unknown): v is Record<string, unknown> =>

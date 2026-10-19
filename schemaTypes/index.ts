@@ -28,6 +28,7 @@ import { internationalizedArrayCaptionType } from "./old-website/internationaliz
 import stepsTimelineSection from "./objects/stepsTimelineSection";
 import productsSection from "./objects/productsSection";
 import projectCasesSection from "./objects/projectCasesSection";
+import serviceListSection from "./objects/serviceListSection";
 import { navigation } from "./navigation";
 
 export const schemaTypes = [
@@ -60,6 +61,7 @@ export const schemaTypes = [
 	stepsTimelineSection,
 	productsSection,
 	projectCasesSection,
+	serviceListSection,
 	siteSettings,
 
 	// Old website

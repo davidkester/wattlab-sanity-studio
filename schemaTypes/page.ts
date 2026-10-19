@@ -43,6 +43,7 @@ export default defineType({
                 { type: "stepsTimelineSection" },
                 { type: "productsSection" },
                 { type: "projectCasesSection" },
+                { type: "serviceListSection" },
             ],
         }),
 
