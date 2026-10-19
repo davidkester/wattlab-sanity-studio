@@ -27,3 +27,21 @@ export const slugIsUnique: SlugIsUniqueValidator = async (slug, context) => {
 
     return count === 0;
 };
+
+/**
+ * Voor pagina's met een adres (slug) per taal: binnen één taal mag een adres maar één keer voorkomen.
+ * "home" mag dus wel in het Nederlands én het Engels bestaan, maar niet op twee verschillende pagina's.
+ */
+export const slugIsUniqueForLanguage =
+    (lang: string): SlugIsUniqueValidator =>
+    async (slug, context) => {
+        const { document, getClient } = context;
+        if (!document) return true;
+        const client = getClient({ apiVersion: '2024-01-01' });
+        const id = document._id.replace(/^drafts\./, '');
+        const count = await client.fetch<number>(
+            `count(*[_type == $type && slugs[$lang].current == $slug && _id != $id && _id != $draftId])`,
+            { type: document._type, lang, slug, id, draftId: `drafts.${id}` }
+        );
+        return count === 0;
+    };

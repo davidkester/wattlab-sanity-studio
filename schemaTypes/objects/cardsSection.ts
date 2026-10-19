@@ -6,8 +6,8 @@ export default defineType({
     title: "Cards Section",
     type: "object",
     fields: [
-        defineField({ name: "label", type: "string", title: "Label" }),
-        defineField({ name: "heading", type: "string", title: "Heading" }),
+        defineField({ name: "label", type: "localizedString", title: "Label" }),
+        defineField({ name: "heading", type: "localizedString", title: "Heading" }),
         defineField({
             name: "cards",
             title: "Cards",
@@ -23,13 +23,13 @@ export default defineType({
                             title: "Icon",
                             options: { list: iconOptions }
                         }),
-                        defineField({ name: "title", type: "string", title: "Card title" }),
-                        defineField({ name: "description", type: "text", title: "Card description" }),
+                        defineField({ name: "title", type: "localizedString", title: "Card title" }),
+                        defineField({ name: "description", type: "localizedText", title: "Card description" }),
                     ],
                 }),
             ],
         }),
-        defineField({ name: "buttonText", type: "string", title: "Button text" }),
+        defineField({ name: "buttonText", type: "localizedString", title: "Button text" }),
         defineField({ name: "buttonHref", type: "string", title: "Button link" }),
     ],
 });

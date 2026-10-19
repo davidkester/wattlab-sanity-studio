@@ -1,3 +1,4 @@
+import { localizedString, localizedText, localizedSlug } from "./lib/localized";
 import heroSection from "./objects/heroSection";
 import page from "./page";
 import splitHeroSection from "./objects/splitHeroSection";
@@ -29,6 +30,11 @@ import productsSection from "./objects/productsSection";
 import { navigation } from "./navigation";
 
 export const schemaTypes = [
+
+	// Tekst in alle talen (nl/en/de)
+	localizedString,
+	localizedText,
+	localizedSlug,
 
 	// New website
 	navigation,

@@ -38,10 +38,10 @@ export default defineType({
 
 
         defineField({ name: "showOverlay", type: "boolean", title: "Show overlay?", initialValue: true }),
-        defineField({ name: "label", type: "string", title: "Label" }),
-        defineField({ name: "heading", type: "string", title: "Heading" }),
-        defineField({ name: "description", type: "text", rows: 3 }),
-        defineField({ name: "ctaLabel", type: "string", title: "CTA label" }),
+        defineField({ name: "label", type: "localizedString", title: "Label" }),
+        defineField({ name: "heading", type: "localizedString", title: "Heading" }),
+        defineField({ name: "description", type: "localizedText", }),
+        defineField({ name: "ctaLabel", type: "localizedString", title: "CTA label" }),
         defineField({ name: "ctaHref", type: "string", title: "CTA href" }),
 
 
@@ -54,7 +54,7 @@ export default defineType({
         defineField({ name: "anchorId", type: "string", title: "Anchor id (optional)" }),
     ],
     preview: {
-        select: { title: "heading", media: "poster" },
+        select: { title: "heading.nl", media: "poster" },
         prepare({ title, media }) {
             return { title: title || "Video Hero", media };
         },

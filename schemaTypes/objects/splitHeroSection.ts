@@ -7,15 +7,14 @@ export default defineType({
     fields: [
         defineField({
             name: "heading",
-            type: "string",
+            type: "localizedString",
             title: "Heading",
             description: "Use ~word~ to highlight; \\n for line break.",
         }),
         defineField({
             name: "description",
-            type: "text",
+            type: "localizedText",
             title: "Description",
-            rows: 4,
         }),
         defineField({
             name: "showCta",
@@ -25,7 +24,7 @@ export default defineType({
         }),
         defineField({
             name: "ctaLabel",
-            type: "string",
+            type: "localizedString",
             title: "CTA Label",
             hidden: ({ parent }) => !parent?.showCta,
         }),
@@ -78,7 +77,7 @@ export default defineType({
         }),
     ],
     preview: {
-        select: { title: "heading", media: "sharedImage.image" },
+        select: { title: "heading.nl", media: "sharedImage.image" },
         prepare({ title, media }) {
             return { title: title || "Split Hero Section", media };
         },

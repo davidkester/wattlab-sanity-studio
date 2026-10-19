@@ -24,8 +24,8 @@ export default defineType({
             },
             initialValue: "dark",
         }),
-        defineField({ name: "lineOne", type: "string", title: "Regel 1", description: "Bijv. 'Generator uit.' Kort, met een punt." }),
-        defineField({ name: "lineTwo", type: "string", title: "Regel 2", description: "Bijv. 'WEstack aan.' Bij de variant Pauze worden beide regels één zin." }),
+        defineField({ name: "lineOne", type: "localizedString", title: "Regel 1", description: "Bijv. 'Generator uit.' Kort, met een punt." }),
+        defineField({ name: "lineTwo", type: "localizedString", title: "Regel 2", description: "Bijv. 'WEstack aan.' Bij de variant Pauze worden beide regels één zin." }),
         defineField({
             name: "twoTone",
             type: "boolean",
@@ -34,7 +34,7 @@ export default defineType({
             initialValue: true,
             hidden: ({ parent }) => parent?.variant === "pause",
         }),
-        defineField({ name: "description", type: "text", rows: 3, title: "Beschrijving", description: "Maximaal drie korte regels." }),
+        defineField({ name: "description", type: "localizedText", title: "Beschrijving", description: "Maximaal drie korte regels." }),
         defineField({
             name: "image",
             type: "image",
@@ -50,12 +50,12 @@ export default defineType({
                     return variant === "image" && !value ? "Kies een afbeelding voor de variant Beeld." : true
                 }),
         }),
-        defineField({ name: "imageAlt", type: "string", title: "Alt text afbeelding", hidden: ({ parent }) => parent?.variant === "pause" }),
-        defineField({ name: "ctaLabel", type: "string", title: "Knoptekst (optioneel)" }),
+        defineField({ name: "imageAlt", type: "localizedString", title: "Alt text afbeelding", hidden: ({ parent }) => parent?.variant === "pause" }),
+        defineField({ name: "ctaLabel", type: "localizedString", title: "Knoptekst (optioneel)" }),
         defineField({ name: "ctaHref", type: "string", title: "Knoplink", hidden: ({ parent }) => !parent?.ctaLabel }),
     ],
     preview: {
-        select: { a: "lineOne", b: "lineTwo", variant: "variant", media: "image" },
+        select: { a: "lineOne.nl", b: "lineTwo.nl", variant: "variant", media: "image" },
         prepare: ({ a, b, variant, media }) => ({ title: [a, b].filter(Boolean).join(" ") || "Statement", subtitle: variant, media }),
     },
 });

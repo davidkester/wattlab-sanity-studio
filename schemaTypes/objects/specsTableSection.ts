@@ -5,7 +5,7 @@ export default defineType({
     title: "Specs Table",
     type: "object",
     fields: [
-        defineField({ name: "heading", type: "string", title: "Heading", description: "Use ~word~ to highlight; \\n for line break." }),
+        defineField({ name: "heading", type: "localizedString", title: "Heading", description: "Use ~word~ to highlight; \\n for line break." }),
         defineField({
             name: "rows",
             type: "array",
@@ -16,17 +16,17 @@ export default defineType({
                     type: "object",
                     title: "Row",
                     fields: [
-                        defineField({ name: "label", type: "string", title: "Label", description: "Bijv. \"Total capacity\"." }),
-                        defineField({ name: "value", type: "text", rows: 3, title: "Value", description: "Meerdere regels mogen. Gebruik ¹ voor een voetnoot." }),
+                        defineField({ name: "label", type: "localizedString", title: "Label", description: "Bijv. \"Total capacity\"." }),
+                        defineField({ name: "value", type: "localizedText", title: "Value", description: "Meerdere regels mogen. Gebruik ¹ voor een voetnoot." }),
                     ],
-                    preview: { select: { title: "label", subtitle: "value" } },
+                    preview: { select: { title: "label.nl", subtitle: "value.nl" } },
                 }),
             ],
         }),
-        defineField({ name: "footnote", type: "text", rows: 2, title: "Footnote (optional)" }),
+        defineField({ name: "footnote", type: "localizedText", title: "Footnote (optional)" }),
     ],
     preview: {
-        select: { title: "heading" },
+        select: { title: "heading.nl" },
         prepare({ title }) { return { title: title || "Specs Table" }; },
     },
 });

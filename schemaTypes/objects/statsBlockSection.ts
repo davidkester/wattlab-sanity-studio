@@ -33,14 +33,13 @@ export default defineType({
         }),
         defineField({
             name: "heading",
-            type: "string",
+            type: "localizedString",
             title: "Heading",
             hidden: ({ parent }) => !!parent?.inFirstScreen,
         }),
         defineField({
             name: "description",
-            type: "text",
-            rows: 3,
+            type: "localizedText",
             title: "Description",
             hidden: ({ parent }) => !!parent?.inFirstScreen,
         }),
@@ -64,7 +63,7 @@ export default defineType({
         }),
         defineField({
             name: "ctaLabel",
-            type: "string",
+            type: "localizedString",
             title: "Knoptekst onder de cijfers (optioneel)",
             description: "Laat leeg voor geen knop. Bijv. 'Vraag een berekening aan'.",
             hidden: ({ parent }) => !!parent?.inFirstScreen,
@@ -95,11 +94,11 @@ export default defineType({
                     title: "Stat",
                     fields: [
                         defineField({ name: "value", type: "string", title: "Value", description: "Bijv. \"5+\" of \"30\"." }),
-                        defineField({ name: "label", type: "string", title: "Label", description: "Bijv. \"Clients\"." }),
-                        defineField({ name: "blurb", type: "text", rows: 3, title: "Blurb" }),
+                        defineField({ name: "label", type: "localizedString", title: "Label", description: "Bijv. \"Clients\"." }),
+                        defineField({ name: "blurb", type: "localizedText", title: "Blurb" }),
                     ],
                     preview: {
-                        select: { value: "value", label: "label" },
+                        select: { value: "value", label: "label.nl" },
                         prepare({ value, label }) {
                             return { title: [value, label].filter(Boolean).join(" ") || "Stat" };
                         },
@@ -109,7 +108,7 @@ export default defineType({
         }),
     ],
     preview: {
-        select: { title: "heading" },
+        select: { title: "heading.nl" },
         prepare({ title }) {
             return { title: title || "Stats Block" };
         },

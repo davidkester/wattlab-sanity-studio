@@ -28,15 +28,14 @@ export default defineType({
                     fields: [
                         defineField({
                             name: "title",
-                            type: "string",
+                            type: "localizedString",
                             title: "Titel",
                             validation: (r) => r.required(),
                         }),
                         defineField({
                             name: "subtitle",
-                            type: "text",
+                            type: "localizedText",
                             title: "Ondertitel",
-                            rows: 2,
                         }),
                         defineField({
                             name: "sharedImage",
@@ -48,9 +47,9 @@ export default defineType({
                         }),
                         defineField({
                             name: "ctaLabel",
-                            type: "string",
+                            type: "localizedString",
                             title: "Knop — label",
-                            initialValue: "Learn more",
+                            initialValue: { nl: "Meer informatie", en: "Learn more", de: "Mehr erfahren" },
                         }),
                         defineField({
                             name: "ctaHref",
@@ -67,7 +66,7 @@ export default defineType({
                         }),
                     ],
                     preview: {
-                        select: { title: "title", media: "sharedImage.image" },
+                        select: { title: "title.nl", media: "sharedImage.image" },
                         prepare({ title, media }) {
                             return { title: title || "Product", media };
                         },

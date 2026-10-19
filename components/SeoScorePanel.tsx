@@ -1,6 +1,7 @@
 import React from 'react'
 import {useFormValue} from 'sanity'
-import {Card, Stack, Text, Flex, Box} from '@sanity/ui'
+import {Card, Stack, Text, Flex, Box, Button} from '@sanity/ui'
+import {LANGUAGES} from '../schemaTypes/lib/localized'
 import {CheckmarkCircleIcon, WarningOutlineIcon, ErrorOutlineIcon} from '@sanity/icons'
 import {computeSeoScore, type SeoCheckStatus} from '../lib/seoScore'
 import {extractTextFromPortableText, extractTextFromSections} from '../lib/extractText'
@@ -37,29 +38,60 @@ function scoreLabel(score: number): string {
  */
 export function SeoScorePanel() {
   const docType = useFormValue(['_type']) as string | undefined
-  const title = useFormValue(['title']) as string | undefined
-  const seoTitle = useFormValue(['seoTitle']) as string | undefined
-  const seoDescription = useFormValue(['seoDescription']) as string | undefined
-  const focusKeyword = useFormValue(['focusKeyword']) as string | undefined
+  const titleRaw = useFormValue(['title'])
+  const seoTitleRaw = useFormValue(['seoTitle'])
+  const seoDescriptionRaw = useFormValue(['seoDescription'])
+  const focusKeywordRaw = useFormValue(['focusKeyword'])
   const slugCurrent = useFormValue(['slug', 'current']) as string | undefined
+  const slugsRaw = useFormValue(['slugs'])
   const sections = useFormValue(['sections'])
   const body = useFormValue(['body'])
 
-  const contentText =
-    docType === 'page' ? extractTextFromSections(sections) : extractTextFromPortableText(body)
+  // Pagina's hebben hun teksten in alle talen: de score wordt per taal berekend, de taal kies je hier.
+  const isPage = docType === 'page'
+  const [lang, setLang] = React.useState<string>(LANGUAGES[0].id)
+  const pick = (v: unknown): string | undefined =>
+    isPage ? ((v as Record<string, string> | undefined)?.[lang] ?? undefined) : (v as string | undefined)
+
+  const title = pick(titleRaw)
+  const seoTitle = pick(seoTitleRaw)
+  const seoDescription = pick(seoDescriptionRaw)
+  const focusKeyword = pick(focusKeywordRaw)
+  const slug = isPage
+    ? ((slugsRaw as Record<string, {current?: string}> | undefined)?.[lang]?.current ?? undefined)
+    : slugCurrent
+
+  const contentText = isPage
+    ? extractTextFromSections(sections, lang)
+    : extractTextFromPortableText(body)
 
   const {score, checks} = computeSeoScore({
     title,
     seoTitle,
     seoDescription,
     focusKeyword,
-    slug: slugCurrent,
+    slug,
     contentText,
   })
 
   return (
     <Card padding={3} radius={2} shadow={1} tone="transparent" border>
       <Stack space={3}>
+        {isPage && (
+          <Flex gap={2}>
+            {LANGUAGES.map((l) => (
+              <Button
+                key={l.id}
+                text={l.title}
+                mode={lang === l.id ? 'default' : 'ghost'}
+                tone={lang === l.id ? 'primary' : 'default'}
+                fontSize={1}
+                padding={2}
+                onClick={() => setLang(l.id)}
+              />
+            ))}
+          </Flex>
+        )}
         <Flex align="center" justify="space-between">
           <Text size={1} weight="semibold">
             SEO-score

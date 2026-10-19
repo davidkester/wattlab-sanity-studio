@@ -1,18 +1,24 @@
 import { defineType, defineField } from "sanity";
-import { slugIsUnique } from "./lib/slugIsUnique";
 import { SeoScorePanel } from "../components/SeoScorePanel";
 
 export default defineType({
     name: "page",
     type: "document",
     title: "Page Layouts",
+    // Eén document per pagina: elke tekst staat er in alle talen in (nl, en, de), en alle talen zijn verplicht.
+    // Een sectie plaats je dus één keer; alleen de tekst, het adres en de SEO-velden verschillen per taal.
+    preview: {
+        select: { title: "title.nl", slug: "slugs.nl.current" },
+        prepare: ({ title, slug }) => ({ title: title || "(Zonder titel)", subtitle: slug ? `/${slug}` : undefined }),
+    },
     fields: [
-        defineField({ name: "title", type: "string", validation: r => r.required() }),
+        defineField({ name: "title", title: "Paginatitel", type: "localizedString", validation: (r) => r.required() }),
         defineField({
-            name: "slug",
-            type: "slug",
-            options: { source: "title", maxLength: 96, isUnique: slugIsUnique },
-            validation: r => r.required(),
+            name: "slugs",
+            title: "Adres (URL) per taal",
+            description: "Het deel van de URL na de taal, bijvoorbeeld \"westack-accu-binnenvaart\". Mag in alle talen hetzelfde zijn.",
+            type: "localizedSlug",
+            validation: (r) => r.required(),
         }),
         defineField({
             name: "sections",
@@ -43,22 +49,19 @@ export default defineType({
         defineField({
             name: "seoTitle",
             title: "SEO-titel (optioneel)",
-            type: "string",
+            type: "localizedString",
             description: "Korte versie van de titel voor Google-zoekresultaten (max. 60 tekens). Laat leeg om de paginatitel te gebruiken.",
-            validation: (rule) => rule.max(60).warning("SEO-titels langer dan 60 tekens worden afgekapt in zoekresultaten."),
         }),
         defineField({
             name: "seoDescription",
             title: "Meta-omschrijving",
-            type: "text",
-            rows: 3,
+            type: "localizedText",
             description: "De tekst die Google onder de titel toont in zoekresultaten. Streef naar 120-156 tekens.",
-            validation: (rule) => rule.max(160).warning("Boven de 160 tekens wordt de omschrijving afgekapt in zoekresultaten."),
         }),
         defineField({
             name: "focusKeyword",
             title: "Focus-zoekwoord",
-            type: "string",
+            type: "localizedString",
             description: "Het belangrijkste zoekwoord/zin waar deze pagina op gevonden moet worden. Wordt gebruikt voor de SEO-score hieronder.",
         }),
         defineField({

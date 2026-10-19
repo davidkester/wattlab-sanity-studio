@@ -5,7 +5,7 @@ export default defineType({
     title: "Feature Cards (beeldkaarten)",
     type: "object",
     fields: [
-        defineField({ name: "heading", type: "string", title: "Heading", description: "Use ~word~ to highlight; \\n for line break." }),
+        defineField({ name: "heading", type: "localizedString", title: "Heading", description: "Use ~word~ to highlight; \\n for line break." }),
         defineField({
             name: "cards",
             type: "array",
@@ -19,17 +19,17 @@ export default defineType({
                     title: "Kaart",
                     fields: [
                         defineField({ name: "image", type: "image", title: "Afbeelding", options: { hotspot: true }, validation: (r) => r.required() }),
-                        defineField({ name: "alt", type: "string", title: "Alt text" }),
-                        defineField({ name: "title", type: "string", title: "Titel", description: "Bijv. 'Veiligheid'. Kort." }),
-                        defineField({ name: "description", type: "text", rows: 3, title: "Tekst", description: "Twee tot drie regels." }),
+                        defineField({ name: "alt", type: "localizedString", title: "Alt text" }),
+                        defineField({ name: "title", type: "localizedString", title: "Titel", description: "Bijv. 'Veiligheid'. Kort." }),
+                        defineField({ name: "description", type: "localizedText", title: "Tekst", description: "Twee tot drie regels." }),
                     ],
-                    preview: { select: { title: "title", subtitle: "description", media: "image" } },
+                    preview: { select: { title: "title.nl", subtitle: "description.nl", media: "image" } },
                 }),
             ],
         }),
     ],
     preview: {
-        select: { title: "heading" },
+        select: { title: "heading.nl" },
         prepare({ title }) { return { title: title || "Feature Cards" }; },
     },
 });

@@ -5,11 +5,11 @@ export default defineType({
     title: "App Showcase",
     type: "object",
     fields: [
-        defineField({ name: "label", type: "string", title: "Label", description: "Klein label boven de titel (optioneel)." }),
-        defineField({ name: "heading", type: "string", title: "Heading", description: "Use ~word~ to highlight; \\n for line break." }),
-        defineField({ name: "description", type: "text", rows: 4, title: "Description" }),
+        defineField({ name: "label", type: "localizedString", title: "Label", description: "Klein label boven de titel (optioneel)." }),
+        defineField({ name: "heading", type: "localizedString", title: "Heading", description: "Use ~word~ to highlight; \\n for line break." }),
+        defineField({ name: "description", type: "localizedText", title: "Description" }),
         defineField({ name: "showCta", type: "boolean", title: "Show Call-to-Action Button?", initialValue: false }),
-        defineField({ name: "ctaLabel", type: "string", title: "CTA Label", hidden: ({ parent }) => !parent?.showCta }),
+        defineField({ name: "ctaLabel", type: "localizedString", title: "CTA Label", hidden: ({ parent }) => !parent?.showCta }),
         defineField({ name: "ctaHref", type: "string", title: "CTA Link", hidden: ({ parent }) => !parent?.showCta }),
         defineField({
             name: "screens",
@@ -24,9 +24,9 @@ export default defineType({
                     title: "Screen",
                     fields: [
                         defineField({ name: "image", type: "image", title: "Image", options: { hotspot: true }, validation: (r) => r.required() }),
-                        defineField({ name: "alt", type: "string", title: "Alt text" }),
+                        defineField({ name: "alt", type: "localizedString", title: "Alt text" }),
                     ],
-                    preview: { select: { title: "alt", media: "image" }, prepare: ({ title, media }) => ({ title: title || "Screen", media }) },
+                    preview: { select: { title: "alt.nl", media: "image" }, prepare: ({ title, media }) => ({ title: title || "Screen", media }) },
                 }),
             ],
         }),
@@ -40,7 +40,7 @@ export default defineType({
         defineField({ name: "reverse", type: "boolean", title: "Reverse Layout?", description: "Telefoons links, tekst rechts", initialValue: false }),
     ],
     preview: {
-        select: { title: "heading" },
+        select: { title: "heading.nl" },
         prepare({ title }) { return { title: title || "App Showcase" }; },
     },
 });

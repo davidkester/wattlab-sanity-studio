@@ -1,0 +1,15 @@
+const fs=require('fs'); const {getCliClient}=require('sanity/cli')
+;(async()=>{ const c=getCliClient({apiVersion:'2025-08-22'}).withConfig({dataset:'production',useCdn:false})
+ const S='/private/tmp/claude-501/-Users-jochemlauret-Documents-Coding-Wattlab/fcf2d99c-7254-48ba-a341-1f318615afdf/scratchpad/'
+ const T=['page','navigation','translation.metadata']
+ const bk=fs.readFileSync(S+'bk/production-export-2026-10-14t13-08-40-196z/data.ndjson','utf8').split('\n').filter(Boolean).map(JSON.parse).filter(d=>T.includes(d._type))
+ const cur=JSON.parse(fs.readFileSync('/Users/jochemlauret/Documents/Coding/Wattlab/backups/production-na-misgelopen-migratie.json','utf8'))
+ const ids=[...new Set([...bk.map(d=>d._id),...cur.map(d=>d._id)])]
+ const time='2026-10-14T13:15:50Z'; const snap=[]
+ for(const id of ids){ const r=await c.request({uri:`/data/history/production/documents/${id}`,query:{time}}).catch(e=>({err:e.message}))
+  const d=r.documents?.[0]; const b=bk.find(x=>x._id===id)
+  const im=x=>x?(JSON.stringify(x).match(/"image-/g)||[]).length:-1
+  console.log(id.slice(0,18).padEnd(18), d?d._type:'-', 'hist', d?d._updatedAt:'none', 'imgs',im(d),'| backup', b?b._updatedAt:'none','imgs',im(b), d&&b&&JSON.stringify({...d,_rev:0,_updatedAt:0})===JSON.stringify({...b,_rev:0,_updatedAt:0})?'SAME':'DIFF')
+  if(d) snap.push(d) }
+ fs.writeFileSync(S+'snapshot-1315.json',JSON.stringify(snap)); console.log('snapshot',snap.length)
+})()

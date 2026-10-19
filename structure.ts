@@ -1,12 +1,12 @@
 import type { StructureBuilder, StructureResolverContext } from "sanity/structure";
-import { AddIcon } from "@sanity/icons";
+import { AddIcon, TranslateIcon } from "@sanity/icons";
+import { TranslationOverview } from "./components/TranslationOverview";
 
 // Document types managed by @sanity/document-internationalization — these get
 // grouped in the desk by "page family" (one folder per page, containing its
 // NL/EN/DE variants) instead of one long flat, alphabetical list mixing every
 // language together.
 const TRANSLATED_TYPES: { type: string; title: string }[] = [
-    { type: "page", title: "Page Layouts" },
     { type: "post", title: "Blog Posts" },
     { type: "press-release", title: "Press Releases" },
 ];
@@ -103,6 +103,15 @@ export const structure = (S: StructureBuilder, context: StructureResolverContext
                 ),
             S.divider(),
 
+            // Pagina's: één document per pagina met alle talen erin.
+            S.documentTypeListItem("page").title("Pagina's"),
+            S.listItem()
+                .title("Vertalingen controleren")
+                .icon(TranslateIcon)
+                .id("translation-overview")
+                .child(S.component(TranslationOverview).title("Vertalingen controleren")),
+            S.divider(),
+
             ...TRANSLATED_TYPES.map(({ type, title }) =>
                 S.listItem()
                     .id(type)
@@ -114,6 +123,7 @@ export const structure = (S: StructureBuilder, context: StructureResolverContext
             ...S.documentTypeListItems().filter(
                 (item) =>
                     item.getId() !== "siteSettings" &&
+                    item.getId() !== "page" &&
                     !TRANSLATED_TYPES.some(({ type }) => type === item.getId())
             ),
         ]);

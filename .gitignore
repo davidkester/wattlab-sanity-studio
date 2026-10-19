@@ -134,3 +134,4 @@ dist
 
 # Door Sanity gegenereerd
 .sanity/
+scripts/out/

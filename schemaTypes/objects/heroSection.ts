@@ -7,18 +7,18 @@ export default defineType({
     fields: [
         defineField({
             name: "title",
-            type: "string",
+            type: "localizedString",
             description: "Use \\n to split into two lines",
             validation: (r) => r.required(),
         }),
         defineField({
             name: "subtitle",
-            type: "text",
+            type: "localizedText",
             description: "Add a short supporting subtitle",
         }),
         defineField({
             name: "primaryCtaLabel",
-            type: "string",
+            type: "localizedString",
             title: "Primaire knop — label",
         }),
         defineField({
@@ -44,7 +44,7 @@ export default defineType({
         }),
         defineField({
             name: "secondaryCtaLabel",
-            type: "string",
+            type: "localizedString",
             title: "Secundaire knop — label (optioneel)",
         }),
         defineField({

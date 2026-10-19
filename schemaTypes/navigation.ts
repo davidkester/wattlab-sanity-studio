@@ -4,7 +4,7 @@ const navItemBase = [
     defineField({
         name: 'label',
         title: 'Label in navbar',
-        type: 'string',
+        type: 'localizedString',
         validation: (r) => r.required(),
     }),
     defineField({
@@ -58,13 +58,13 @@ export const navigation = defineType({
                                     name: 'navChild',
                                     title: 'Dropdown-item',
                                     fields: navItemBase,
-                                    preview: { select: { title: 'label', subtitle: 'customUrl' } },
+                                    preview: { select: { title: 'label.nl', subtitle: 'customUrl' } },
                                 },
                             ],
                         }),
                     ],
                     preview: {
-                        select: { title: 'label', subtitle: 'customUrl' },
+                        select: { title: 'label.nl', subtitle: 'customUrl' },
                         prepare({ title, subtitle }) {
                             return { title, subtitle: subtitle ?? '(paginareferentie)' }
                         },

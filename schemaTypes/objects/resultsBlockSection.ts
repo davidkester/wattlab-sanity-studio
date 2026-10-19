@@ -7,18 +7,17 @@ export default defineType({
     fields: [
         defineField({
             name: "label",
-            type: "string",
+            type: "localizedString",
             title: "Label",
         }),
         defineField({
             name: "heading",
-            type: "string",
+            type: "localizedString",
             title: "Heading",
         }),
         defineField({
             name: "description",
-            type: "text",
-            rows: 3,
+            type: "localizedText",
         }),
         defineField({
             name: "image",
@@ -48,15 +47,15 @@ export default defineType({
                             },
                         }),
                         defineField({ name: "value", type: "string", title: "Value" }),
-                        defineField({ name: "title", type: "string", title: "Title" }),
-                        defineField({ name: "blurb", type: "text", rows: 3, title: "Blurb" }),
+                        defineField({ name: "title", type: "localizedString", title: "Title" }),
+                        defineField({ name: "blurb", type: "localizedText", title: "Blurb" }),
                     ],
                 }),
             ],
         }),
     ],
     preview: {
-        select: { title: "heading", media: "image" },
+        select: { title: "heading.nl", media: "image" },
         prepare({ title, media }) {
             return { title: title || "Results Block", media };
         },

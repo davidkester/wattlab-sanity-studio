@@ -8,7 +8,7 @@ export default defineType({
     fields: [
         defineField({
             name: "heading",
-            type: "string",
+            type: "localizedString",
             title: "Heading",
             description: "Use \\n for a new line and ~word~ to highlight.",
         }),
@@ -30,20 +30,19 @@ export default defineType({
                         }),
                         defineField({
                             name: "title",
-                            type: "string",
+                            type: "localizedString",
                             title: "Title",
                             validation: (Rule) => Rule.required(),
                         }),
                         defineField({
                             name: "blurb",
-                            type: "text",
-                            rows: 3,
+                            type: "localizedText",
                             title: "Blurb",
                             description: "Supports \\n and ~highlight~.",
                         }),
                     ],
                     preview: {
-                        select: { title: "title", subtitle: "iconName" },
+                        select: { title: "title.nl", subtitle: "iconName" },
                         prepare: ({ title, subtitle }) => ({
                             title: title || "Untitled step",
                             subtitle: subtitle ? `Icon: ${subtitle}` : "No icon",
@@ -68,7 +67,7 @@ export default defineType({
         }),
     ],
     preview: {
-        select: { title: "heading" },
+        select: { title: "heading.nl" },
         prepare({ title }) {
             return { title: title || "Steps Timeline" };
         },

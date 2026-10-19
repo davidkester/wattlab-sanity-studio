@@ -32,7 +32,7 @@ const NON_CONTENT_KEYS = new Set([
   'language',
 ])
 
-export function extractTextFromSections(sections: unknown): string {
+export function extractTextFromSections(sections: unknown, lang?: string): string {
   const chunks: string[] = []
 
   function walk(value: unknown, key?: string): void {
@@ -46,6 +46,13 @@ export function extractTextFromSections(sections: unknown): string {
       return
     }
     if (typeof value === 'object') {
+      // Tekst in alle talen: alleen de gekozen taal meetellen.
+      const obj = value as Record<string, unknown>
+      if (lang && (obj._type === 'localizedString' || obj._type === 'localizedText')) {
+        const text = obj[lang]
+        if (typeof text === 'string') chunks.push(text)
+        return
+      }
       for (const [k, v] of Object.entries(value as Record<string, unknown>)) {
         walk(v, k)
       }

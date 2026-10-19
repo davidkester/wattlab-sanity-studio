@@ -1,6 +1,7 @@
 // sanity/sanity.config.ts
 import { defineConfig } from 'sanity'
 import { structureTool } from 'sanity/structure'
+import { defaultDocumentNode } from './defaultDocumentNode'
 import { visionTool } from '@sanity/vision'
 import { documentInternationalization } from '@sanity/document-internationalization'
 import { schemaTypes } from './schemaTypes'
@@ -11,10 +12,10 @@ export default defineConfig({
     title: 'Wattlab website',
 
     projectId: 'fq3bkk1h',
-    dataset: 'production',
+    dataset: process.env.SANITY_STUDIO_DATASET || 'production',
 
     plugins: [
-        structureTool({ structure }),
+        structureTool({ structure, defaultDocumentNode }),
         visionTool(),
         documentInternationalization({
             supportedLanguages: [
@@ -26,7 +27,6 @@ export default defineConfig({
                 'post',
                 'press-release',
                 'externalPublication',
-                'page',
             ],
         }),
     ],

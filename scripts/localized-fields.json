@@ -1,0 +1,174 @@
+{
+ "appShowcaseSection": {
+  "string": [
+   "alt",
+   "ctaLabel",
+   "heading",
+   "label"
+  ],
+  "text": [
+   "description"
+  ]
+ },
+ "cardsSection": {
+  "string": [
+   "buttonText",
+   "heading",
+   "label",
+   "title"
+  ],
+  "text": [
+   "description"
+  ]
+ },
+ "faqSection": {
+  "string": [
+   "heading",
+   "question",
+   "subtitle",
+   "title"
+  ],
+  "text": [
+   "answer"
+  ]
+ },
+ "featureCardsSection": {
+  "string": [
+   "alt",
+   "heading",
+   "title"
+  ],
+  "text": [
+   "description"
+  ]
+ },
+ "heroSection": {
+  "string": [
+   "primaryCtaLabel",
+   "secondaryCtaLabel",
+   "title"
+  ],
+  "text": [
+   "subtitle"
+  ]
+ },
+ "newsSection": {
+  "string": [
+   "title"
+  ],
+  "text": []
+ },
+ "productsSection": {
+  "string": [
+   "ctaLabel",
+   "title"
+  ],
+  "text": [
+   "subtitle"
+  ]
+ },
+ "regulationImpactBlockSection": {
+  "string": [
+   "heading",
+   "label",
+   "title"
+  ],
+  "text": [
+   "blurb"
+  ]
+ },
+ "resultsBlockSection": {
+  "string": [
+   "heading",
+   "label",
+   "title"
+  ],
+  "text": [
+   "blurb",
+   "description"
+  ]
+ },
+ "specsTableSection": {
+  "string": [
+   "heading",
+   "label"
+  ],
+  "text": [
+   "footnote",
+   "value"
+  ]
+ },
+ "splitHeroSection": {
+  "string": [
+   "ctaLabel",
+   "heading"
+  ],
+  "text": [
+   "description"
+  ]
+ },
+ "statementSection": {
+  "string": [
+   "ctaLabel",
+   "imageAlt",
+   "lineOne",
+   "lineTwo"
+  ],
+  "text": [
+   "description"
+  ]
+ },
+ "statsBlockSection": {
+  "string": [
+   "ctaLabel",
+   "heading",
+   "label"
+  ],
+  "text": [
+   "blurb",
+   "description"
+  ]
+ },
+ "stepsTimelineSection": {
+  "string": [
+   "heading",
+   "title"
+  ],
+  "text": [
+   "blurb"
+  ]
+ },
+ "vacanciesListSection": {
+  "string": [
+   "subtitle",
+   "title"
+  ],
+  "text": []
+ },
+ "vacancySection": {
+  "string": [
+   "overrideTitle"
+  ],
+  "text": []
+ },
+ "videoHeroSection": {
+  "string": [
+   "ctaLabel",
+   "heading",
+   "label"
+  ],
+  "text": [
+   "description"
+  ]
+ },
+ "videoSection": {
+  "string": [
+   "caption",
+   "heading",
+   "posterAlt"
+  ],
+  "text": [
+   "description"
+  ]
+ }
+}

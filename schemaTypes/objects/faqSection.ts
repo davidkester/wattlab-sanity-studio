@@ -7,13 +7,13 @@ export default defineType({
     fields: [
         defineField({
             name: "title",
-            type: "string",
+            type: "localizedString",
             title: "Title",
-            initialValue: "Frequently Asked Questions",
+            initialValue: { nl: "Veelgestelde vragen", en: "Frequently Asked Questions", de: "Häufig gestellte Fragen" },
         }),
         defineField({
             name: "subtitle",
-            type: "string",
+            type: "localizedString",
             title: "Subtitle",
         }),
         defineField({
@@ -28,7 +28,7 @@ export default defineType({
                     fields: [
                         defineField({
                             name: "heading",
-                            type: "string",
+                            type: "localizedString",
                             title: "Category Heading",
                             description: "Write words like ~example~ to highlight text in primaryColor",
                             validation: (r) => r.required(),
@@ -45,15 +45,14 @@ export default defineType({
                                     fields: [
                                         defineField({
                                             name: "question",
-                                            type: "string",
+                                            type: "localizedString",
                                             title: "Question",
                                             validation: (r) => r.required(),
                                         }),
                                         defineField({
                                             name: "answer",
-                                            type: "text",
+                                            type: "localizedText",
                                             title: "Answer",
-                                            rows: 4,
                                         }),
                                     ],
                                 }),

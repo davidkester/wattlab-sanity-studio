@@ -14,6 +14,6 @@ export default defineType({
         }),
         defineField({ name: "bgColor", type: "string", initialValue: "bg-white" }),
         defineField({ name: "showApply", type: "boolean", initialValue: true }),
-        defineField({ name: "overrideTitle", type: "string" }),
+        defineField({ name: "overrideTitle", type: "localizedString" }),
     ],
 });

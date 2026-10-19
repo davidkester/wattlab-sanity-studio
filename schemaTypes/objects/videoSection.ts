@@ -5,8 +5,8 @@ export default defineType({
     title: "Video Section",
     type: "object",
     fields: [
-        defineField({ name: "heading", type: "string", title: "Heading", description: "Use ~word~ to highlight; \\n for line break." }),
-        defineField({ name: "description", type: "text", rows: 3, title: "Description", description: "Korte tekst onder de titel (optioneel, max. een paar regels)." }),
+        defineField({ name: "heading", type: "localizedString", title: "Heading", description: "Use ~word~ to highlight; \\n for line break." }),
+        defineField({ name: "description", type: "localizedText", title: "Description", description: "Korte tekst onder de titel (optioneel, max. een paar regels)." }),
         defineField({
             name: "source",
             type: "string",
@@ -57,7 +57,7 @@ export default defineType({
             options: { accept: "video/mp4" },
             hidden: ({ parent }) => parent?.source !== "file",
         }),
-        defineField({ name: "posterAlt", type: "string", title: "Poster alt text" }),
+        defineField({ name: "posterAlt", type: "localizedString", title: "Poster alt text" }),
         defineField({
             name: "bgColor",
             type: "string",
@@ -66,10 +66,10 @@ export default defineType({
             options: { list: [{ title: "Wit", value: "bg-white" }, { title: "Grijs (schermbrede band)", value: "bg-panel" }], layout: "radio" },
             initialValue: "bg-white",
         }),
-        defineField({ name: "caption", type: "string", title: "Caption (optional)", description: "Bijschrift onder de video." }),
+        defineField({ name: "caption", type: "localizedString", title: "Caption (optional)", description: "Bijschrift onder de video." }),
     ],
     preview: {
-        select: { title: "heading", media: "poster" },
+        select: { title: "heading.nl", media: "poster" },
         prepare({ title, media }) { return { title: title || "Video Section", media }; },
     },
 });
