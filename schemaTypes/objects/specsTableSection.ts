@@ -24,6 +24,14 @@ export default defineType({
             ],
         }),
         defineField({ name: "footnote", type: "localizedText", title: "Footnote (optional)" }),
+        defineField({
+            name: "bgColor",
+            type: "string",
+            title: "Achtergrond",
+            description: "Wit, of een grijze schermbrede band. Wissel af met de secties erboven en eronder.",
+            options: { list: [{ title: "Wit", value: "bg-white" }, { title: "Grijs (band)", value: "bg-panel" }], layout: "radio" },
+            initialValue: "bg-white",
+        }),
     ],
     preview: {
         select: { title: "heading.nl" },
