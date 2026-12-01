@@ -53,6 +53,7 @@ export default defineType({
                                             name: "answer",
                                             type: "localizedText",
                                             title: "Answer",
+                                            description: "Link toevoegen: [zichtbare tekst](/pad), bijv. [de pagina Service](/service). Zonder /nl, /en of /de ervoor.",
                                         }),
                                     ],
                                 }),
