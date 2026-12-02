@@ -16,9 +16,15 @@ const PAGES = {
   'bca47004-0000-0000-0000-000000000000': {
     seoTitle: L('Solar Flatrack: zonnepanelen op het dek van je schip', 'Solar Flatrack: solar panels for your ship’s deck', 'Solar Flatrack: Solarpaneele für das Schiffsdeck'),
     seoDescription: T(
-      'De Solar Flatrack zet ongebruikte dekruimte om in schone energie, zonder impact op de lading. Lager brandstofverbruik en CO₂-uitstoot en betere CII- en EEXI-scores.',
+      'De Solar Flatrack zet ongebruikte dekruimte om in schone energie, zonder impact op de lading. Lager brandstofverbruik, betere CII- en EEXI-score.',
       'The Solar Flatrack turns unused deck space into clean energy without affecting cargo operations. Lower fuel use and CO₂ emissions, better CII and EEXI ratings.',
-      'Das Solar Flatrack macht ungenutzte Deckfläche zu sauberer Energie, ohne den Ladebetrieb zu stören. Weniger Kraftstoffverbrauch und CO₂-Emissionen, bessere CII- und EEXI-Werte.'),
+      'Das Solar Flatrack macht ungenutzte Deckfläche zu sauberer Energie, ohne den Ladebetrieb zu stören. Weniger Verbrauch, bessere CII- und EEXI-Werte.'),
+  },
+  '5c983f76-0000-0000-0000-000000000000': {
+    seoDescription: T(
+      'Storingen oplossen, PLC-besturing, meet- en monitoringssystemen en integratie van zonne-energie en accu’s: elektrotechniek aan boord voor eigenaren en werven.',
+      'Fault finding, PLC control, measuring and monitoring systems, and solar and battery integration: practical electrical work on board for shipowners and yards.',
+      'Störungsbehebung, SPS-Steuerung, Mess- und Monitoringsysteme sowie Solar- und Batterieintegration: praxisnahe Elektrotechnik an Bord für Eigner und Werften.'),
   },
   '84086343-0000-0000-0000-000000000000': {
     seoTitle: L('Nieuws: updates van Wattlab', 'News: updates from Wattlab', 'News: Neuigkeiten von Wattlab'),
