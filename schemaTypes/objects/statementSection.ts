@@ -17,6 +17,7 @@ export default defineType({
                 list: [
                     { title: "Donker (alleen tekst)", value: "dark" },
                     { title: "Beeld (foto met tekst)", value: "image" },
+                    { title: "Illustratie (donker, beeld loopt door tot de rand)", value: "illustration" },
                     { title: "Wit (twee kolommen)", value: "white" },
                     { title: "Pauze (grijs, korte zin)", value: "pause" },
                 ],
@@ -41,7 +42,8 @@ export default defineType({
             title: "Afbeelding",
             description:
                 "Beeld: verplicht, wordt een afgeronde kaart met een donker verloop (kies een foto waarvan de onderkant niet te licht is). " +
-                "Donker en Wit: optioneel, de foto komt dan rechts naast de tekst (staand of liggend 4:3 werkt het best). Zonder afbeelding is het een tekstband.",
+                "Donker en Wit: optioneel, de foto komt dan rechts naast de tekst (staand of liggend 4:3 werkt het best). Zonder afbeelding is het een tekstband. " +
+                "Illustratie: een SVG of PNG/WebP met doorzichtige achtergrond (± 2400 px breed); het beeld wordt rechts en onderaan afgekapt.",
             options: { hotspot: true },
             hidden: ({ parent }) => parent?.variant === "pause",
             validation: (r) =>
