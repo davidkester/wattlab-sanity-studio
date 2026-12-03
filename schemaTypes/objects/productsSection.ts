@@ -1,16 +1,5 @@
 import { defineType, defineField } from "sanity";
 
-const ctaColorOptions = {
-    list: [
-        { title: "Glass (transparant)",   value: "glass" },
-        { title: "Blauw — Gulf Blue",      value: "primary" },
-        { title: "Groen — Electric Green", value: "secondary" },
-        { title: "Wit",                    value: "light" },
-        { title: "Grijs — Neutraal",       value: "neutral" },
-    ],
-    layout: "radio" as const,
-};
-
 export default defineType({
     name: "productsSection",
     title: "Products Section",
@@ -56,13 +45,6 @@ export default defineType({
                             type: "string",
                             title: "Knop — link",
                             description: "Bijv. '/deep-sea' of '#ContactForm'",
-                        }),
-                        defineField({
-                            name: "ctaColor",
-                            title: "Knop — kleur",
-                            type: "string",
-                            options: ctaColorOptions,
-                            initialValue: "light",
                         }),
                     ],
                     preview: {

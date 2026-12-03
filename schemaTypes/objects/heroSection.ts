@@ -28,21 +28,6 @@ export default defineType({
             description: "Bijv. '/deep-sea' of '#ContactForm'",
         }),
         defineField({
-            name: "primaryCtaColor",
-            title: "Primaire knop — kleur",
-            type: "string",
-            options: {
-                list: [
-                    { title: "Glass (transparant)",       value: "glass" },
-                    { title: "Blauw — Gulf Blue",          value: "primary" },
-                    { title: "Groen — Electric Green",     value: "secondary" },
-                    { title: "Wit",                        value: "light" },
-                ],
-                layout: "radio",
-            },
-            initialValue: "glass",
-        }),
-        defineField({
             name: "secondaryCtaLabel",
             type: "localizedString",
             title: "Secundaire knop — label (optioneel)",
@@ -51,22 +36,6 @@ export default defineType({
             name: "secondaryCtaHref",
             type: "string",
             title: "Secundaire knop — link",
-            hidden: ({ parent }) => !(parent as any)?.secondaryCtaLabel,
-        }),
-        defineField({
-            name: "secondaryCtaColor",
-            title: "Secundaire knop — kleur",
-            type: "string",
-            options: {
-                list: [
-                    { title: "Glass (transparant)",       value: "glass" },
-                    { title: "Blauw — Gulf Blue",          value: "primary" },
-                    { title: "Groen — Electric Green",     value: "secondary" },
-                    { title: "Wit",                        value: "light" },
-                ],
-                layout: "radio",
-            },
-            initialValue: "secondary",
             hidden: ({ parent }) => !(parent as any)?.secondaryCtaLabel,
         }),
 
