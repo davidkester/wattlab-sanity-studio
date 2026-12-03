@@ -18,6 +18,6 @@ const { getCliClient } = require('sanity/cli')
     set[`sections[_key=="${sec._key}"].projects[_key=="${p._key}"].facts[_key=="${f._key}"].scope`] = s
     console.log(p.name.nl.padEnd(16), (f.label?.nl || '').padEnd(24), '→', s)
   }
-  fs.writeFileSync('/Users/jochemlauret/Documents/Coding/Wattlab/backups/projecten-voor-scope.json', JSON.stringify(d))
+  fs.writeFileSync('../backups/projecten-voor-scope.json', JSON.stringify(d))
   if (process.env.APPLY === '1') { const r = await c.patch(id).set(set).commit(); console.log('klaar', r._rev) } else console.log('droogloop')
 })()

@@ -1,8 +1,0 @@
-const {getCliClient}=require('sanity/cli')
-;(async()=>{ const c=getCliClient({apiVersion:'2025-08-22'}).withConfig({dataset:'production',useCdn:false})
- const t=c.config().token
- const r=await fetch('https://fq3bkk1h.api.sanity.io/v2025-08-22/data/history/production/transactions?excludeContent=true&reverse=true&limit=40',{headers:{Authorization:'Bearer '+t}})
- const txt=await r.text(); console.log(r.status)
- const rows=txt.split('\n').filter(Boolean).map(JSON.parse)
- rows.forEach(x=>console.log(x.timestamp,x.id,(x.documentIDs||[]).length,(x.documentIDs||[]).slice(0,3).map(s=>s.slice(0,16)).join(',')))
-})()

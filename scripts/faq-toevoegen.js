@@ -36,6 +36,6 @@ const { getCliClient } = require('sanity/cli')
       }
     }))
   }
-  fs.writeFileSync('/Users/jochemlauret/Documents/Coding/Wattlab/backups/voor-faq-' + dataset + '.json', JSON.stringify(before))
+  fs.writeFileSync('../backups/voor-faq-' + dataset + '.json', JSON.stringify(before))
   if (process.env.APPLY === '1') { const r = await tx.commit(); console.log('klaar', r.transactionId) } else console.log('droogloop')
 })()

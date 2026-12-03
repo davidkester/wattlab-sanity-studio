@@ -111,7 +111,7 @@ function genericFix(lang, v) {
   const c = getCliClient({ apiVersion: '2025-08-22' }).withConfig({ dataset, useCdn: false, perspective: 'raw' })
   if (c.config().dataset !== dataset) throw new Error('Dataset komt niet overeen')
   const pages = await c.fetch(`*[_type=="page"]`)
-  fs.writeFileSync(`/Users/jochemlauret/Documents/Coding/Wattlab/backups/voor-teksten-controle-${dataset}.json`, JSON.stringify(pages))
+  fs.writeFileSync(`../backups/voor-teksten-controle-${dataset}.json`, JSON.stringify(pages))
   const published = pages.filter((p) => !p._id.startsWith('drafts.'))
   for (const base of published) {
     const edits = Object.entries(EDITS).find(([k]) => base._id.startsWith(k))?.[1] || {}

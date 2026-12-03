@@ -19,7 +19,7 @@ const { getCliClient } = require('sanity/cli')
     if (!d) { console.log('(geen)', docId); continue }
     const s = d.sections.find((x) => x._key === key)
     if (!s || s._type !== 'statementSection') throw new Error('Statement niet gevonden in ' + docId)
-    fs.writeFileSync(`/Users/jochemlauret/Documents/Coding/Wattlab/backups/voor-solar-illustratie-${dataset}-${docId}.json`, JSON.stringify(d))
+    fs.writeFileSync(`../backups/voor-solar-illustratie-${dataset}-${docId}.json`, JSON.stringify(d))
     docs.push(d)
     console.log(docId, 'variant nu:', s.variant, '| afbeelding:', s.image?.asset?._ref || '-')
   }

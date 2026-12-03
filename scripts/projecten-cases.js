@@ -72,7 +72,7 @@ function parse(text) {
   }
   projects.forEach((p) => console.log(p.name.nl, '|', p.facts.length, 'gegevens |', p.facts.map((f) => f.label.nl + ': ' + f.value.nl).join(' ; '), '|', p.summary.nl.slice(0, 60)))
   const sections = [hero, cases]
-  fs.writeFileSync('/Users/jochemlauret/Documents/Coding/Wattlab/backups/projecten-voor-cases.json', JSON.stringify(doc))
+  fs.writeFileSync('../backups/projecten-voor-cases.json', JSON.stringify(doc))
   if (process.env.APPLY === '1') {
     const r = await c.patch(id).set({ sections, ...seo }).commit()
     console.log('klaar', r._rev)

@@ -19,6 +19,6 @@ const { getCliClient } = require('sanity/cli')
     console.log(id.slice(0, 16), Object.entries(set).map(([k, v]) => v).join(', '))
     tx.patch(c.patch(id).set(set))
   }
-  fs.writeFileSync('/Users/jochemlauret/Documents/Coding/Wattlab/backups/battery-voor-ritme2.json', JSON.stringify(before))
+  fs.writeFileSync('../backups/battery-voor-ritme2.json', JSON.stringify(before))
   if (process.env.APPLY === '1') { const r = await tx.commit(); console.log('klaar', r.transactionId) } else console.log('droogloop')
 })()

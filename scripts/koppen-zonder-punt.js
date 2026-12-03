@@ -46,7 +46,7 @@ function walk(node, path, key, out, ops) {
   console.log(`\n${n} velden in ${plan.length} documenten. ${apply ? 'TOEPASSEN' : 'Dry-run, niets gewijzigd.'}`)
   if (!apply) return
 
-  const dir = '/Users/jochemlauret/Documents/Coding/Wattlab/backups'
+  const dir = '../backups'
   fs.mkdirSync(dir, { recursive: true })
   fs.writeFileSync(`${dir}/koppen-zonder-punt-${Date.now()}.json`, JSON.stringify(plan.map((p) => p.doc), null, 2))
   for (const p of plan) {

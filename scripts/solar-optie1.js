@@ -26,6 +26,6 @@ const { getCliClient } = require('sanity/cli')
     console.log(id.slice(0, 16), 'regelgeving ->', JSON.stringify(reg.heading?.nl), `(${reg.items.length} punten) in cijfers; Wat volgt grijs`)
     tx.patch(p)
   }
-  fs.writeFileSync('/Users/jochemlauret/Documents/Coding/Wattlab/backups/solar-voor-optie1.json', JSON.stringify(before))
+  fs.writeFileSync('../backups/solar-voor-optie1.json', JSON.stringify(before))
   if (process.env.APPLY === '1') { const r = await tx.commit(); console.log('klaar', r.transactionId) } else console.log('droogloop')
 })()

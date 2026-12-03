@@ -37,7 +37,7 @@ const SOLID = ['primary', 'secondary']
   plan.forEach((p) => console.log(p.d._id, 'wissel:', Object.keys(p.set).length ? 'ja' : 'nee', '| velden weg:', p.unset.length))
   console.log(apply ? 'TOEPASSEN' : 'Dry-run, niets gewijzigd.')
   if (!apply) return
-  const dir = '/Users/jochemlauret/Documents/Coding/Wattlab/backups'
+  const dir = '../backups'
   fs.mkdirSync(dir, { recursive: true })
   fs.writeFileSync(`${dir}/cta-kleuren-weg-${Date.now()}.json`, JSON.stringify(plan.map((p) => p.d), null, 2))
   for (const p of plan) {

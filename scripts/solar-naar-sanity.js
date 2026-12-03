@@ -79,7 +79,7 @@ const TEXT_KEYS = new Set(['subtitle', 'description', 'blurb', 'value', 'footnot
   console.log('nieuwe volgorde:', sections.map((s) => s._type).join(' > '))
   console.log('vervangen oude secties:', replaced)
 
-  fs.writeFileSync('/Users/jochemlauret/Documents/Coding/Wattlab/backups/solar-concept-voor-nieuwe-opzet.json', JSON.stringify(draft))
+  fs.writeFileSync('../backups/solar-concept-voor-nieuwe-opzet.json', JSON.stringify(draft))
   if (process.env.APPLY === '1') {
     const r = await c.patch(DRAFT).set({ sections }).commit()
     console.log('klaar', r._rev)

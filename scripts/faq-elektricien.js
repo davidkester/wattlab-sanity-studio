@@ -31,7 +31,7 @@ const { getCliClient } = require('sanity/cli')
     const cat = d.sections.find((s) => s._key === 'd3692b5c7530')?.categories.find((x) => x._key === '46b80f939444')
     if (!cat || !cat.items.some((i) => i._key === 'b21c59da9ec2')) throw new Error('FAQ-plek niet gevonden in ' + docId)
     if (cat.items.some((i) => i._key === key)) { console.log('staat er al:', docId); continue }
-    fs.writeFileSync(`/Users/jochemlauret/Documents/Coding/Wattlab/backups/voor-faq-elektricien-${dataset}-${docId}.json`, JSON.stringify(d))
+    fs.writeFileSync(`../backups/voor-faq-elektricien-${dataset}-${docId}.json`, JSON.stringify(d))
     console.log('toevoegen aan', docId)
     if (process.env.APPLY === '1') {
       const r = await c.patch(docId).ifRevisionId(d._rev).insert('after', `${items}[_key=="b21c59da9ec2"]`, [item]).commit()

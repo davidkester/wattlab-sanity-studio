@@ -49,7 +49,7 @@ function walk(node, path, key, heads, others) {
   rest.slice(0, 8).forEach((r) => console.log(`  ${r.id} ${r.path}: ${JSON.stringify(r.from).slice(0, 80)}`))
   if (!apply) return
 
-  const dir = '/Users/jochemlauret/Documents/Coding/Wattlab/backups'
+  const dir = '../backups'
   fs.mkdirSync(dir, { recursive: true })
   fs.writeFileSync(`${dir}/tildes-weg-${Date.now()}.json`, JSON.stringify(plan.map((p) => p.doc), null, 2))
   for (const p of plan) {

@@ -22,6 +22,6 @@ const { getCliClient } = require('sanity/cli')
     console.log(id.slice(0, 16), (d.sections || []).map((s) => s._type.replace('Section', '')).join(' > '), '\n  ->', ops.join(', ') || 'niets')
     if (ops.length) tx.patch(p)
   }
-  fs.writeFileSync('/Users/jochemlauret/Documents/Coding/Wattlab/backups/solar-battery-voor-specs-faq.json', JSON.stringify(before))
+  fs.writeFileSync('../backups/solar-battery-voor-specs-faq.json', JSON.stringify(before))
   if (process.env.APPLY === '1') { const r = await tx.commit(); console.log('klaar', r.transactionId) } else console.log('droogloop')
 })()

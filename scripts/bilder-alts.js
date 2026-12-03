@@ -61,7 +61,7 @@ const rnd = () => Math.random().toString(16).slice(2, 14)
   if (c.config().dataset !== dataset) throw new Error('Dataset komt niet overeen')
   console.log('Dataset:', dataset)
   const docs = await c.fetch(`*[_type=="sharedImage"]`)
-  fs.writeFileSync(`/Users/jochemlauret/Documents/Coding/Wattlab/backups/voor-bilder-alts-${dataset}.json`, JSON.stringify(docs))
+  fs.writeFileSync(`../backups/voor-bilder-alts-${dataset}.json`, JSON.stringify(docs))
   let n = 0
   for (const d of docs) {
     const base = d._id.replace(/^drafts\./, '')

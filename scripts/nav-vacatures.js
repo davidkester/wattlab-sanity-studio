@@ -25,6 +25,6 @@ const { getCliClient } = require('sanity/cli')
     console.log(id.slice(0, 14), 'voeg toe onder', JSON.stringify(item.label?.nl || item.label), '→ na', item.children.map((x) => x.label?.nl || x.label).join(', '))
     tx.patch(c.patch(id).insert('after', `items[_key=="${item._key}"].children[-1]`, [child]))
   }
-  fs.writeFileSync('/Users/jochemlauret/Documents/Coding/Wattlab/backups/nav-voor-vacatures.json', JSON.stringify(before))
+  fs.writeFileSync('../backups/nav-voor-vacatures.json', JSON.stringify(before))
   if (process.env.APPLY === '1') { const r = await tx.commit(); console.log('klaar', r.transactionId) } else console.log('droogloop')
 })()

@@ -65,7 +65,7 @@ const PLACEHOLDERS = ['7d303f9f-6e1d-4c1e-bf05-ecf8fb545075', '96edb23f-ed9a-4b2
   console.log(apply ? '\nTOEPASSEN' : '\nDry-run, niets gewijzigd.')
   if (!apply) return
 
-  const dir = '/Users/jochemlauret/Documents/Coding/Wattlab/backups'
+  const dir = '../backups'
   fs.mkdirSync(dir, { recursive: true })
   fs.writeFileSync(`${dir}/inhoud-correcties-${Date.now()}.json`, JSON.stringify(all, null, 2))
   for (const p of patches) await c.patch(p.id).ifRevisionId(p.doc._rev).set(p.set).commit()

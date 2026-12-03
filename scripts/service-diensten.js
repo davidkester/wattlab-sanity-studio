@@ -63,6 +63,6 @@ const CONTROL = {
   }
   console.log('diensten:', services.map((s) => s.title.nl).join(' | '))
   console.log('voorbeeld beschrijving nl:', services[0].description.nl)
-  fs.writeFileSync('/Users/jochemlauret/Documents/Coding/Wattlab/backups/service-voor-diensten.json', JSON.stringify(doc))
+  fs.writeFileSync('../backups/service-voor-diensten.json', JSON.stringify(doc))
   if (process.env.APPLY === '1') { const r = await c.patch(id).set({ sections: [heroNew, section], ...seo }).commit(); console.log('klaar', r._rev) } else console.log('droogloop')
 })()

@@ -41,7 +41,7 @@ const PAGES = {
   const c = getCliClient({ apiVersion: '2025-08-22' }).withConfig({ dataset, useCdn: false, perspective: 'raw' })
   if (c.config().dataset !== dataset) throw new Error('Dataset komt niet overeen')
   const pages = await c.fetch(`*[_type=="page" && !(_id in path("drafts.**"))]{_id}`)
-  fs.writeFileSync(`/Users/jochemlauret/Documents/Coding/Wattlab/backups/voor-seo-paginas-${dataset}.json`, JSON.stringify(await c.fetch(`*[_type=="page"]`)))
+  fs.writeFileSync(`../backups/voor-seo-paginas-${dataset}.json`, JSON.stringify(await c.fetch(`*[_type=="page"]`)))
   for (const [prefix, set] of Object.entries(PAGES)) {
     const base = pages.find((p) => p._id.startsWith(prefix.slice(0, 8)))
     if (!base) { console.log('(niet gevonden)', prefix); continue }

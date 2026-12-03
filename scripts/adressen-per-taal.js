@@ -44,7 +44,7 @@ const ABOUT_SEO = {
     for (const id of [baseId, `drafts.${baseId}`]) {
       const d = await c.getDocument(id)
       if (!d) { if (!id.startsWith('drafts.')) console.log('(geen)', id); continue }
-      fs.writeFileSync(`/Users/jochemlauret/Documents/Coding/Wattlab/backups/voor-adressen-${dataset}-${id}.json`, JSON.stringify(d))
+      fs.writeFileSync(`../backups/voor-adressen-${dataset}-${id}.json`, JSON.stringify(d))
       const set = {}
       for (const lang of ['nl', 'en', 'de']) set[`slugs.${lang}`] = { _type: 'slug', current: slugs[lang] }
       if (baseId === ABOUT) {

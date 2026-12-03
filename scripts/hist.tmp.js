@@ -1,5 +1,0 @@
-const {getCliClient}=require('sanity/cli')
-;(async()=>{ const c=getCliClient({apiVersion:'2025-08-22'}).withConfig({dataset:'production',useCdn:false,perspective:'raw'})
- const d=await c.fetch(`*[_type=="page"]{_id,_rev,_updatedAt,sections}`)
- d.forEach(x=>console.log(x._id.slice(0,18).padEnd(18),x._rev.slice(0,6),x._updatedAt,(JSON.stringify(x).match(/"image-/g)||[]).length,(JSON.stringify(x).match(/_type":"image"/g)||[]).length))
-})()

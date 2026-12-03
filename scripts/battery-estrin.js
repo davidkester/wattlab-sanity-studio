@@ -23,7 +23,7 @@ const { getCliClient } = require('sanity/cli')
       set[`sections[_key=="${sec._key}"].rows[_key=="${row._key}"].value.${lang}`] = `${cur.replace(/[\s,]+$/, '')}, ${ADD}`
     }
     if (!Object.keys(set).length) continue
-    fs.writeFileSync(`/Users/jochemlauret/Documents/Coding/Wattlab/backups/voor-estrin-${dataset}-${id}.json`, JSON.stringify(d))
+    fs.writeFileSync(`../backups/voor-estrin-${dataset}-${id}.json`, JSON.stringify(d))
     console.log(id, '->', Object.values(set)[0].slice(-60))
     if (process.env.APPLY === '1') { const r = await c.patch(id).ifRevisionId(d._rev).set(set).commit(); console.log('klaar', r._id) } else console.log('droogloop')
   }

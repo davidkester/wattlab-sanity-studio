@@ -1,9 +1,6 @@
 import { defineType, defineField } from "sanity";
 
-// Duplicate of resultsBlockSection.ts, redesigned to feed the new
-// StatsBlock.tsx component: a rounded card with heading/description on the
-// left and a 2x2 grid of counted-up stats on the right (no image, no trend
-// arrows — just value + label + blurb per stat).
+// Cijfers met kop en toelichting, optioneel met een strook over regelgeving en een knop (zie StatsBlock.tsx op de site).
 export default defineType({
     name: "statsBlockSection",
     title: "Stats Block",

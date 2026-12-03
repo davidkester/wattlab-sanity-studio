@@ -78,7 +78,7 @@ const withKeys = (arr) => arr.map((x, i) => ({ _key: `seo${i}${x.locale}`, _type
   if (!apply) return
   if (problems.length) throw new Error('Los de problemen eerst op')
 
-  const dir = '/Users/jochemlauret/Documents/Coding/Wattlab/backups'
+  const dir = '../backups'
   fs.mkdirSync(dir, { recursive: true })
   fs.writeFileSync(`${dir}/seo-aanvullen-${Date.now()}.json`, JSON.stringify(ops.map((o) => o.doc), null, 2))
   for (const o of ops) {

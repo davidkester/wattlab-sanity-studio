@@ -12,7 +12,7 @@ const { getCliClient } = require('sanity/cli')
     const d = await c.getDocument(id)
     if (!d) continue
     if (d.contactTexts?.de?.heading) { console.log(id, 'heeft al Duits'); continue }
-    fs.writeFileSync(`/Users/jochemlauret/Documents/Coding/Wattlab/backups/voor-sitesettings-de-${dataset}-${id}.json`, JSON.stringify(d))
+    fs.writeFileSync(`../backups/voor-sitesettings-de-${dataset}-${id}.json`, JSON.stringify(d))
     const de = { heading: 'Wir denken gerne mit.', description: 'Schreiben Sie uns oder rufen Sie uns an. Wir überlegen gerne gemeinsam mit Ihnen, wie wir Ihr Schiff zukunftssicher machen.' }
     console.log(id, '->', de.heading)
     if (process.env.APPLY === '1') await c.patch(id).ifRevisionId(d._rev).set({ 'contactTexts.de': de }).commit()

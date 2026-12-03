@@ -18,7 +18,7 @@ const TYPES = new Set(['cardsSection', 'appShowcaseSection', 'regulationImpactBl
     console.log(d._id.slice(0, 16), (d.slugs?.nl?.current || d.slug?.current || ''), paths.length, 'label(s)')
     tx.patch(c.patch(d._id).unset(paths))
   }
-  fs.writeFileSync('/Users/jochemlauret/Documents/Coding/Wattlab/backups/voor-labels-weg.json', JSON.stringify(before))
+  fs.writeFileSync('../backups/voor-labels-weg.json', JSON.stringify(before))
   console.log(n, 'labels')
   if (process.env.APPLY === '1' && n) { const r = await tx.commit(); console.log('klaar', r.transactionId) } else console.log('droogloop')
 })()

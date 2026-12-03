@@ -37,7 +37,7 @@ const { getCliClient } = require('sanity/cli')
     if (old.question.nl !== 'Biedt Wattlab ook service en onderhoud aan boord?') throw new Error('Vraag is intussen aangepast in ' + docId)
     console.log('huidig antwoord:', old.answer.nl)
     console.log('huidig nieuw   :', cat.items.find((i) => i._key === drop).answer.nl)
-    fs.writeFileSync(`/Users/jochemlauret/Documents/Coding/Wattlab/backups/voor-faq-samenvoegen-${dataset}-${docId}.json`, JSON.stringify(d))
+    fs.writeFileSync(`../backups/voor-faq-samenvoegen-${dataset}-${docId}.json`, JSON.stringify(d))
     if (process.env.APPLY === '1') {
       const r = await c.patch(docId).ifRevisionId(d._rev)
         .set({ [`${items}[_key=="${keep}"].question`]: question, [`${items}[_key=="${keep}"].answer`]: answer })
