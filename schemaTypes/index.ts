@@ -1,42 +1,67 @@
-import {postType} from './postType'
-import {externalPublication} from './externalPublication'
-import {sharedImage} from './sharedImage'
-import {tag} from './tag'
-import {captionType} from './captionType'
-import {pageType} from './page'
-
-import { videoHeroSection } from "./objects/videoHeroSection";
-import { splitHeroSection } from "./objects/splitHeroSection";
-import { heroSection } from "./objects/heroSection";
-import { vacancySection } from "./objects/vacancySection";
-
-import { jobPost } from "./jobPost";
-
-import {cardsSection} from "./objects/cardsSection";
-import {vacanciesListSection} from "./objects/vacanciesListSection";
-import {faqSection} from "./objects/faqSection";
-import {newsSection} from "./objects/newsSection";
-import {resultsBlockSection} from "./objects/resultsBlockSection";
-import {regulationImpactBlockSection} from "./objects/regulationImpactBlockSection";
-import {stepsTimelineSection} from "./objects/stepsTimelineSection";
+import { localizedString, localizedText, localizedSlug } from "./lib/localized";
+import heroSection from "./objects/heroSection";
+import page from "./page";
+import splitHeroSection from "./objects/splitHeroSection";
+import vacancySection from "./objects/vacancySection";
+import jobPost from "./jobPost";
+import vacanciesListSection from "./objects/vacanciesListSection";
+import cardsSection from "./objects/cardsSection";
+import faqSection from "./objects/faqSection";
+import newsSection from "./objects/newsSection";
+import statsBlockSection from "./objects/statsBlockSection";
+import videoSection from "./objects/videoSection";
+import appShowcaseSection from "./objects/appShowcaseSection";
+import statementSection from "./objects/statementSection";
+import featureCardsSection from "./objects/featureCardsSection";
+import specsTableSection from "./objects/specsTableSection";
+import siteSettings from "./siteSettings";
+import { postType } from "./old-website/postType";
+import { pressReleaseType } from "./old-website/pressReleaseType";
+import { externalPublication } from "./old-website/externalPublication";
+import { sharedImage } from "./old-website/sharedImage";
+import { captionType } from "./old-website/captionType";
+import { internationalizedArrayCaptionType } from "./old-website/internationalizedArrayCaptionType"
+import stepsTimelineSection from "./objects/stepsTimelineSection";
+import productsSection from "./objects/productsSection";
+import projectCasesSection from "./objects/projectCasesSection";
+import serviceListSection from "./objects/serviceListSection";
+import { navigation } from "./navigation";
 
 export const schemaTypes = [
-	postType, 
-	externalPublication,
-	sharedImage,
-	tag,
-	captionType,
-	pageType,
-	videoHeroSection,
-	splitHeroSection,
+
+	// Tekst in alle talen (nl/en/de)
+	localizedString,
+	localizedText,
+	localizedSlug,
+
+	// New website
+	navigation,
+	page,
+	jobPost,
 	heroSection,
 	vacancySection,
-	jobPost,
-	cardsSection,
+	splitHeroSection,
 	vacanciesListSection,
+	cardsSection,
 	faqSection,
 	newsSection,
-	resultsBlockSection,
+	statsBlockSection,
+	videoSection,
+	appShowcaseSection,
+	statementSection,
+	featureCardsSection,
+	specsTableSection,
 	stepsTimelineSection,
-	regulationImpactBlockSection
-]
+	productsSection,
+	projectCasesSection,
+	serviceListSection,
+	siteSettings,
+
+	// Old website
+	postType,
+	pressReleaseType,
+	externalPublication,
+	sharedImage,
+	captionType,
+	internationalizedArrayCaptionType,
+];

@@ -1,6 +1,6 @@
 import { defineType, defineField } from "sanity";
 
-export const vacancySection = defineType({
+export default defineType({
     name: "vacancySection",
     title: "Page Section (single)",
     type: "object",
@@ -14,6 +14,6 @@ export const vacancySection = defineType({
         }),
         defineField({ name: "bgColor", type: "string", initialValue: "bg-white" }),
         defineField({ name: "showApply", type: "boolean", initialValue: true }),
-        defineField({ name: "overrideTitle", type: "string" }),
+        defineField({ name: "overrideTitle", type: "localizedString" }),
     ],
 });

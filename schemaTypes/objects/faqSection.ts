@@ -1,19 +1,19 @@
 import { defineType, defineField } from "sanity";
 
-export const faqSection = defineType({
+export default defineType({
     name: "faqSection",
     title: "FAQ Section",
     type: "object",
     fields: [
         defineField({
             name: "title",
-            type: "string",
+            type: "localizedString",
             title: "Title",
-            initialValue: "Frequently Asked Questions",
+            initialValue: { nl: "Veelgestelde vragen", en: "Frequently Asked Questions", de: "Häufig gestellte Fragen" },
         }),
         defineField({
             name: "subtitle",
-            type: "string",
+            type: "localizedString",
             title: "Subtitle",
         }),
         defineField({
@@ -28,7 +28,7 @@ export const faqSection = defineType({
                     fields: [
                         defineField({
                             name: "heading",
-                            type: "string",
+                            type: "localizedString",
                             title: "Category Heading",
                             description: "Write words like ~example~ to highlight text in primaryColor",
                             validation: (r) => r.required(),
@@ -45,15 +45,15 @@ export const faqSection = defineType({
                                     fields: [
                                         defineField({
                                             name: "question",
-                                            type: "string",
+                                            type: "localizedString",
                                             title: "Question",
                                             validation: (r) => r.required(),
                                         }),
                                         defineField({
                                             name: "answer",
-                                            type: "text",
+                                            type: "localizedText",
                                             title: "Answer",
-                                            rows: 4,
+                                            description: "Link toevoegen: [zichtbare tekst](/pad), bijv. [de pagina Service](/service). Zonder /nl, /en of /de ervoor.",
                                         }),
                                     ],
                                 }),
@@ -62,6 +62,19 @@ export const faqSection = defineType({
                     ],
                 }),
             ],
+        }),
+        defineField({
+            name: "secondaryCtaLabel",
+            type: "localizedString",
+            title: "Tweede knop (optioneel)",
+            description: "Bijv. \"Meer veelgestelde vragen\". Verschijnt naast de knop \"Stel je vraag\".",
+        }),
+        defineField({
+            name: "secondaryCtaHref",
+            type: "string",
+            title: "Link van de tweede knop",
+            description: "Bijv. /about#faq voor de volledige lijst op de About-pagina.",
+            hidden: ({ parent }) => !parent?.secondaryCtaLabel,
         }),
         defineField({
             name: "bgColor",

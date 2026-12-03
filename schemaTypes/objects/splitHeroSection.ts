@@ -1,33 +1,20 @@
 import { defineType, defineField } from "sanity";
 
-export const splitHeroSection = defineType({
+export default defineType({
     name: "splitHeroSection",
     title: "Split Hero Section",
     type: "object",
     fields: [
         defineField({
-            name: "label",
-            type: "string",
-            title: "Label",
-            description: "Small label above the heading (e.g., 'Solar Energy')",
-        }),
-        defineField({
             name: "heading",
-            type: "string",
+            type: "localizedString",
             title: "Heading",
             description: "Use ~word~ to highlight; \\n for line break.",
         }),
         defineField({
             name: "description",
-            type: "text",
+            type: "localizedText",
             title: "Description",
-            rows: 4,
-        }),
-        defineField({
-          name: 'body',
-          type: 'array',
-          of: [{type: 'block'}],
-          options: {},
         }),
         defineField({
             name: "showCta",
@@ -37,7 +24,7 @@ export const splitHeroSection = defineType({
         }),
         defineField({
             name: "ctaLabel",
-            type: "string",
+            type: "localizedString",
             title: "CTA Label",
             hidden: ({ parent }) => !parent?.showCta,
         }),
@@ -47,6 +34,7 @@ export const splitHeroSection = defineType({
             title: "CTA Link",
             hidden: ({ parent }) => !parent?.showCta,
         }),
+
         defineField({
             name: "sharedImage",
             title: "Image (Shared)",
@@ -62,6 +50,8 @@ export const splitHeroSection = defineType({
             title: "Image Height (px)",
             description: "Leave empty to use the default (520px).",
         }),
+
+
         defineField({
             name: "disableShadow",
             type: "boolean",
@@ -69,6 +59,7 @@ export const splitHeroSection = defineType({
             description: "Turn off the drop shadow on the image",
             initialValue: false,
         }),
+
         defineField({
             name: "reverse",
             type: "boolean",
@@ -79,13 +70,14 @@ export const splitHeroSection = defineType({
         defineField({
             name: "bgColor",
             type: "string",
-            title: "Background Color Class",
-            description: "Tailwind class like 'bg-white' or 'bg-gray-50'",
+            title: "Achtergrond",
+            description: "Wit, of een grijze band over de volle breedte. Wissel af zodat er niet te veel grijze banden achter elkaar staan.",
+            options: { list: [{ title: "Wit", value: "bg-white" }, { title: "Grijs (schermbrede band)", value: "bg-panel" }], layout: "radio" },
             initialValue: "bg-white",
         }),
     ],
     preview: {
-        select: { title: "heading", media: "sharedImage.image" },
+        select: { title: "heading.nl", media: "sharedImage.image" },
         prepare({ title, media }) {
             return { title: title || "Split Hero Section", media };
         },

@@ -1,15 +1,24 @@
+import { iconOptions } from "../lib/iconOptions";
 import { defineType, defineField } from "sanity";
 
-export const stepsTimelineSection = defineType({
+export default defineType({
     name: "stepsTimelineSection",
     title: "Steps Timeline",
     type: "object",
     fields: [
         defineField({
             name: "heading",
-            type: "string",
+            type: "localizedString",
             title: "Heading",
             description: "Use \\n for a new line and ~word~ to highlight.",
+        }),
+        defineField({
+            name: "bgColor",
+            type: "string",
+            title: "Achtergrond",
+            description: "Wit of een grijze schermbrede band. Wissel af met de secties erboven en eronder.",
+            options: { list: [{ title: "Wit", value: "bg-white" }, { title: "Grijs (band)", value: "bg-panel" }], layout: "radio" },
+            initialValue: "bg-white",
         }),
         defineField({
             name: "steps",
@@ -24,26 +33,24 @@ export const stepsTimelineSection = defineType({
                         defineField({
                             name: "iconName",
                             type: "string",
-                            title: "Icon name (Lucide)",
-                            description:
-                                "E.g. 'Ship', 'BarChart3', 'PlugZap', or aliases like 'bar-chart', 'analytics'.",
+                            title: "Icon",
+                            options: { list: iconOptions },
                         }),
                         defineField({
                             name: "title",
-                            type: "string",
+                            type: "localizedString",
                             title: "Title",
                             validation: (Rule) => Rule.required(),
                         }),
                         defineField({
                             name: "blurb",
-                            type: "text",
-                            rows: 3,
+                            type: "localizedText",
                             title: "Blurb",
                             description: "Supports \\n and ~highlight~.",
                         }),
                     ],
                     preview: {
-                        select: { title: "title", subtitle: "iconName" },
+                        select: { title: "title.nl", subtitle: "iconName" },
                         prepare: ({ title, subtitle }) => ({
                             title: title || "Untitled step",
                             subtitle: subtitle ? `Icon: ${subtitle}` : "No icon",
@@ -68,7 +75,7 @@ export const stepsTimelineSection = defineType({
         }),
     ],
     preview: {
-        select: { title: "heading" },
+        select: { title: "heading.nl" },
         prepare({ title }) {
             return { title: title || "Steps Timeline" };
         },
